@@ -435,12 +435,12 @@ html[data-schmookey-theme="light"] body figure.post-image figcaption {
    ========================================================== */
 html[data-schmookey-theme="dark"] {
   color-scheme: dark;
-  --megadrive-black: #0b0c10;
-  --megadrive-graphite: #12151c;
-  --megadrive-card: #151b27;
+  --megadrive-black: #080808;
+  --megadrive-graphite: #121212;
+  --megadrive-card: #171717;
   --megadrive-blue: #3061e3; /* Sonic-inspired vivid royal blue */
   --megadrive-red: #d82e35;
-  --megadrive-white: #f6f7ff;
+  --megadrive-white: #f6f6f6;
   --accent-blue: var(--megadrive-blue);
   --accent-red: var(--megadrive-red);
   --panel-bg: var(--megadrive-graphite);
@@ -450,12 +450,12 @@ html[data-schmookey-theme="dark"] body {
   color: var(--megadrive-white);
 }
 html[data-schmookey-theme="dark"] body .header {
-  background: linear-gradient(#17181b, #050506);
+  background: linear-gradient(#171717, #050505);
   border-top-color: var(--megadrive-blue);
   border-bottom-color: var(--megadrive-blue);
 }
 html[data-schmookey-theme="dark"] body .menu {
-  background: #16171c;
+  background: #161616;
   border-bottom-color: var(--megadrive-blue);
 }
 html[data-schmookey-theme="dark"] body .menu a {
@@ -467,7 +467,7 @@ html[data-schmookey-theme="dark"] body .menu a.active {
   color: #fff;
 }
 html[data-schmookey-theme="dark"] body .footer,
-html[data-schmookey-theme="dark"] body .top-marquee { background: #090a0d; border-color: var(--megadrive-blue); }
+html[data-schmookey-theme="dark"] body .top-marquee { background: #090909; border-color: var(--megadrive-blue); }
 html[data-schmookey-theme="dark"] body :is(.panel, .sidebar, .center, .post-container, .post-card) {
   background: var(--megadrive-graphite);
   border-color: var(--megadrive-blue);
@@ -492,7 +492,7 @@ html[data-schmookey-theme="dark"] body :is(
   .webrings-16bit-header, .notes-16bit-header, .now-16bit-header,
   .privacy-16bit-header, .journal-home-header
 ) {
-  background: #121721 !important;
+  background: var(--megadrive-card) !important;
   border-color: var(--megadrive-blue) !important;
   color: var(--megadrive-white) !important;
 }
@@ -531,3 +531,46 @@ html[data-schmookey-theme="dark"] body :is(
 }
 /* Transparent site/sidebar wrappers, journals and bespoke About trading-card
    framing are preserved by their original, more-specific rules. */
+
+/* Black-dominant Mega Drive surfaces: blue is a frame/navigation accent,
+   not a panel fill. Keep red HUD/header accents, links, images, third-party
+   widgets and the bespoke About trading card's own artwork/palette intact.
+   Dark attribute only; the NES rules above remain unchanged. */
+html[data-schmookey-theme="dark"] body :is(
+  .related-entry, .sidebar.right .webring .article,
+  .layout.site-panel-layout .followed-blogs-sidebar .articles > .followed-blog-panel,
+  .notes-stream .notes-empty, .listening-hud, .listen-day-heading,
+  .listen-entry, .trakt-pending, .trakt-live-card, .activity-card,
+  .jrpg-window, .trophy, .site-search-result, .site-search-suggestions,
+  .hud-icon-meta .hud-stat, .video-embed .video-load
+) {
+  background: var(--megadrive-card);
+}
+html[data-schmookey-theme="dark"] body :is(
+  .listen-entry-cover, .trakt-live-poster, .button-share textarea, .reply-context
+) {
+  background: var(--megadrive-black);
+}
+html[data-schmookey-theme="dark"] body .media-card {
+  background: var(--megadrive-card);
+  color: var(--megadrive-white);
+}
+html[data-schmookey-theme="dark"] body .site-search-suggestions a:hover,
+html[data-schmookey-theme="dark"] body .site-search-suggestions a.site-search-active {
+  background: #333;
+}
+html[data-schmookey-theme="dark"] body .button-share .copy-button {
+  background: linear-gradient(#303030,#171717);
+  color: #fff;
+}
+html[data-schmookey-theme="dark"] body .button-share .copy-button:hover {
+  background: #3b3b3b;
+}
+/* The optional gallery can load after this sheet: the explicit dark-theme
+   selector outranks its default variables regardless of loading order. */
+html[data-schmookey-theme="dark"] .image-carousel {
+  --gallery-panel:#080808; --gallery-header:#171717; --gallery-ink:#fff;
+  --gallery-muted:#c8c8c8; --gallery-border:#1e40ff;
+  --gallery-button:#171717; --gallery-shadow:#000; --gallery-inner:#2a2a2a;
+  --gallery-well:#080808; --gallery-bevel:#414141; --gallery-highlight:#666;
+}
