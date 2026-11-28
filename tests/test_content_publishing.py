@@ -57,6 +57,14 @@ class ContentPublishingTests(unittest.TestCase):
                 self.assertEqual(len(card.xpath('./a[@class="post-card-area-link"]')), 1)
                 links = card.xpath('.//a[contains(@class,"u-url")]/@href')
                 self.assertEqual(len(links), 1)
+                read_more = card.xpath('.//a[@class="read-more"]')
+                self.assertEqual(len(read_more), 1)
+                self.assertEqual(read_more[0].text_content().strip(), "Read More")
+                self.assertFalse(read_more[0].xpath('.//img'))
+                self.assertEqual(read_more[0].get('href'), links[0])
+            self.assertEqual(parsed.xpath('//link[@href="/assets/css/post-pagination.css"]/@href'), ["/assets/css/post-pagination.css"])
+            self.assertEqual(parsed.xpath('//script[@src="/assets/js/post-pagination.js"]/@src'), ["/assets/js/post-pagination.js"])
+            self.assertFalse(parsed.xpath('//main[contains(@class,"h-feed")]/article[@hidden]'))
 
     def test_all_feeds_match_metadata(self):
         records, updates = builder.content_items(ROOT)
