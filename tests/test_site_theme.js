@@ -128,3 +128,15 @@ assert.match(css, /html\[data-schmookey-theme="dark"\] body \.button-share \.cop
 const sharedStyle = fs.readFileSync(path.join(root, "assets/css/style.css"), "utf8");
 assert.match(sharedStyle, /\.layout\.site-panel-layout \.site-button-share \.button-share button\s*\{\s*justify-self:\s*center;/);
 console.log("PASS: transparent red article HUD counters and centred red Copy HTML action");
+
+/* A grouped :is() selector inherits the specificity of its strongest
+   member, even when matching a simpler HUD member. Keep metric fills
+   out of that group so the more specific article exception wins. */
+const darkRules = css.slice(css.indexOf('html[data-schmookey-theme="dark"] {'));
+assert.doesNotMatch(darkRules, /:is\([^)]*\.hud-stat[^)]*\)/);
+const baseMetric = 'html[data-schmookey-theme="dark"] body .hud-icon-meta .hud-stat';
+const articleMetric = 'html[data-schmookey-theme="dark"] body .retro-post-hud .hud-icon-meta .hud-stat';
+assert.ok(darkRules.includes(baseMetric + " {\n  background: var(--megadrive-card);"));
+assert.ok(darkRules.includes(articleMetric + " {\n  background: transparent;"));
+assert.ok(darkRules.indexOf(baseMetric) < darkRules.indexOf(articleMetric));
+console.log("PASS: HUD background exception is not overridden by grouped selector specificity");
