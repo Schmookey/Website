@@ -17,6 +17,16 @@ class HUDIconsTests(unittest.TestCase):
                 self.assertIn("/" + path, css)
         self.assertIn('html[data-schmookey-theme="light"]', css)
 
+    def test_article_metrics_are_borderless_with_white_values(self):
+        css = (ROOT / "assets/css/hud-icons.css").read_text()
+        for theme in ("light", "dark"):
+            self.assertIn(f'html[data-schmookey-theme="{theme}"] body .retro-post-hud .hud-icon-meta .hud-stat', css)
+        rule = css.split("/* Article counters sit on the red HUD", 1)[1]
+        self.assertIn("background: transparent;", rule)
+        self.assertIn("border-color: transparent;", rule)
+        self.assertIn("color: #fff;", rule)
+        self.assertNotIn("filter:", rule)
+
     def test_article_huds(self):
         pages = sorted((ROOT / "blog/posts").glob("*.html")) + sorted((ROOT / "music/posts").glob("*.html"))
         self.assertTrue(pages)
