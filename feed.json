@@ -11,6 +11,13 @@
   },
   "items": [
     {
+      "id": "urn:schmookey:post:november_bits_and_pieces",
+      "url": "https://schmookey.xyz/blog/posts/november_bits_and_pieces.html",
+      "title": "November Bits and Pieces",
+      "content_text": "A REVIEW OF MY MONTH",
+      "date_published": "2026-11-28T19:00:00Z"
+    },
+    {
       "id": "urn:schmookey:update:web-banner-profile-16bit-icons:2026-11-26T16:30:00+00:00",
       "url": "https://schmookey.xyz/changelog.html",
       "title": "Web Banner, Profile, 16bit Icons",
