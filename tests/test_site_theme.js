@@ -106,4 +106,17 @@ assert.doesNotMatch(css, /\.site-banner img\s*\{/,
 assert.doesNotMatch(js, /body\.classList\.|document\.body\.className/,
   "Never rewrite existing body theme classes");
 
-console.log("PASS: standalone site-wide toggle, persistence, button placement, SNES palette, and original styling");
+// Guard against blue-tinted shell, panel and card surfaces returning.
+for (const name of ["black", "graphite", "card"]) {
+  const match = css.match(new RegExp("--megadrive-" + name + ": #([0-9a-f]{6})", "i"));
+  assert.ok(match, "Missing Mega Drive " + name + " token");
+  const [r,g,b] = match[1].match(/../g).map(x => parseInt(x,16));
+  assert.equal(r,g); assert.equal(g,b);
+  assert.ok(r <= 32, "Mega Drive surface must be black or dark neutral graphite");
+}
+assert.match(css, /html\[data-schmookey-theme="dark"\] \.image-carousel\s*\{/);
+assert.match(css, /--gallery-panel:#080808; --gallery-header:#171717/);
+assert.match(css, /--gallery-border:#1e40ff/);
+assert.match(css, /background: linear-gradient\(#527dfa, #284ab4\)/, "Preserve blue navigation buttons");
+assert.match(css, /html\[data-schmookey-theme="dark"\] body \.media-card\s*\{\s*background: var\(--megadrive-card\);\s*color: var\(--megadrive-white\);/);
+console.log("PASS: standalone site-wide toggle, persistence, button placement, SNES palette, black-dominant Mega Drive surfaces and original artwork");
