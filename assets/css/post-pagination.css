@@ -1,10 +1,11 @@
 /* Blog and Music only: chunky page selector, matching the image carousel. */
 .h-feed > .post-card[hidden] { display:none !important; }
 .post-pagination {
-  --pg-panel:#0f1832; --pg-header:#19284d; --pg-ink:#f1f5ff;
-  --pg-muted:#b9cdfc; --pg-border:#a5b9f8; --pg-accent:#c1121f;
-  --pg-button:#19233c; --pg-shadow:#050815; --pg-inner:#283c7d;
-  --pg-bevel:#4164c6; --pg-highlight:#d5e2ff;
+  --pg-panel:#080808; --pg-header:#171717; --pg-ink:#fff;
+  --pg-muted:#c8c8c8; --pg-border:#1e40ff; --pg-accent:#c1121f;
+  --pg-button:#171717; --pg-shadow:#000; --pg-inner:#2a2a2a;
+  --pg-bevel:#414141; --pg-highlight:#666;
+  --pg-active-highlight:#e25757;
   margin:24px 0 8px; min-width:0; background:var(--pg-panel);
   color:var(--pg-ink); border:4px solid var(--pg-border); border-radius:0;
   box-shadow:5px 5px 0 var(--pg-shadow), inset 0 0 0 2px var(--pg-inner);
@@ -38,7 +39,7 @@
 .post-pagination .pagination-button[aria-current="page"] {
   background:var(--pg-accent); color:#fff;
   border-top-color:var(--pg-shadow); border-left-color:var(--pg-shadow);
-  border-bottom-color:var(--pg-highlight); border-right-color:var(--pg-highlight);
+  border-bottom-color:var(--pg-active-highlight, var(--pg-highlight)); border-right-color:var(--pg-active-highlight, var(--pg-highlight));
   box-shadow:inset 2px 2px 0 var(--pg-shadow);
 }
 .post-pagination .pagination-button:disabled {opacity:.45; cursor:default;}
@@ -55,7 +56,7 @@ html[data-schmookey-theme="light"] .post-pagination {
   --pg-panel:#eeece7; --pg-header:#dad7d2; --pg-ink:#141414;
   --pg-muted:#303030; --pg-border:#343437; --pg-accent:#c1121f;
   --pg-button:#dad7d2; --pg-shadow:#777674; --pg-inner:#a29f9b;
-  --pg-bevel:#777674; --pg-highlight:#fff;
+  --pg-bevel:#777674; --pg-highlight:#fff; --pg-active-highlight:#fff;
 }
 html[data-schmookey-theme="light"] .post-pagination .pagination-button:focus-visible {outline-color:#912020;}
 @media(max-width:480px) {
