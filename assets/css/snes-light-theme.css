@@ -542,7 +542,7 @@ html[data-schmookey-theme="dark"] body :is(
   .notes-stream .notes-empty, .listening-hud, .listen-day-heading,
   .listen-entry, .trakt-pending, .trakt-live-card, .activity-card,
   .jrpg-window, .trophy, .site-search-result, .site-search-suggestions,
-  .hud-icon-meta .hud-stat, .video-embed .video-load
+  .video-embed .video-load
 ) {
   background: var(--megadrive-card);
 }
@@ -558,6 +558,12 @@ html[data-schmookey-theme="dark"] body .media-card {
 html[data-schmookey-theme="dark"] body .site-search-suggestions a:hover,
 html[data-schmookey-theme="dark"] body .site-search-suggestions a.site-search-active {
   background: #333;
+}
+/* Keep the generic metric rule separate from the surface :is() group:
+   :is() inherits its most specific selector, which previously overrode
+   the article HUD exception even though the exception appeared later. */
+html[data-schmookey-theme="dark"] body .hud-icon-meta .hud-stat {
+  background: var(--megadrive-card);
 }
 /* Article counters sit directly on the red HUD; Notes retain charcoal. */
 html[data-schmookey-theme="dark"] body .retro-post-hud .hud-icon-meta .hud-stat {
