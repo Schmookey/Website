@@ -3559,7 +3559,7 @@ body.light .trakt-live-widget .trakt-about-card {
   max-width:100%;
 }
 .layout.site-panel-layout .site-button-share .button-share button{
-  justify-self:start;
+  justify-self:center;
   max-width:100%;
 }
 @media(max-width:768px){

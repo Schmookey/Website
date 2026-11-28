@@ -120,3 +120,11 @@ assert.match(css, /--gallery-border:#1e40ff/);
 assert.match(css, /background: linear-gradient\(#527dfa, #284ab4\)/, "Preserve blue navigation buttons");
 assert.match(css, /html\[data-schmookey-theme="dark"\] body \.media-card\s*\{\s*background: var\(--megadrive-card\);\s*color: var\(--megadrive-white\);/);
 console.log("PASS: standalone site-wide toggle, persistence, button placement, SNES palette, black-dominant Mega Drive surfaces and original artwork");
+
+/* Article HUD counters must reveal the parent red background, and the
+   About sharing action must stay centred and red in Mega Drive mode. */
+assert.match(css, /html\[data-schmookey-theme="dark"\] body \.retro-post-hud \.hud-icon-meta \.hud-stat\s*\{\s*background: transparent;\s*color: #fff;/);
+assert.match(css, /html\[data-schmookey-theme="dark"\] body \.button-share \.copy-button\s*\{\s*background: var\(--megadrive-red\);\s*border-color: #fff;\s*color: #fff;/);
+const sharedStyle = fs.readFileSync(path.join(root, "assets/css/style.css"), "utf8");
+assert.match(sharedStyle, /\.layout\.site-panel-layout \.site-button-share \.button-share button\s*\{\s*justify-self:\s*center;/);
+console.log("PASS: transparent red article HUD counters and centred red Copy HTML action");
