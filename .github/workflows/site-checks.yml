@@ -79,6 +79,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_journal_home_centre.py' -v
           python -m unittest discover -s tests -p 'test_media_journal.py' -v
           node --check assets/js/media-journal.js
+          python -m unittest discover -s tests -p 'test_resources.py' -v
+          node --check assets/js/resources.js
       - name: Verify homepage Latest Updates 16-bit styling is strictly scoped
         run: python -m unittest discover -s tests -p 'test_home_latest_updates_style.py' -v
       - name: Verify home followed-blog article panels

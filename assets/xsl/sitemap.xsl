@@ -134,6 +134,7 @@
                 <xsl:when test="$url = 'https://schmookey.xyz/listening.html'">Now Listening</xsl:when>
                 <xsl:when test="$url = 'https://schmookey.xyz/now-watching.html'">Now Watching</xsl:when>
                 <xsl:when test="$url = 'https://schmookey.xyz/random/'">Random</xsl:when>
+                <xsl:when test="$url = 'https://schmookey.xyz/resources.html'">Resources</xsl:when>
                 <xsl:when test="$url = 'https://schmookey.xyz/webrings.html'">Webrings</xsl:when>
                 <xsl:when test="$url = 'https://schmookey.xyz/changelog.html'">Changelog</xsl:when>
                 <xsl:when test="$url = 'https://schmookey.xyz/privacy.html'">Privacy Policy</xsl:when>
