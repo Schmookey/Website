@@ -17,9 +17,6 @@
     };
     const nav = el("nav", "post-pagination");
     nav.setAttribute("aria-label", "Post pagination");
-    const header = el("div", "pagination-header");
-    const counter = el("span", "pagination-counter");
-    header.append(el("span", "pagination-label", "POST SELECT"), counter);
     const controls = el("div", "pagination-controls");
     const status = el("p", "pagination-status");
     status.setAttribute("role", "status");
@@ -58,7 +55,6 @@
       });
       prev.disabled = page === 1;
       next.disabled = page === total;
-      counter.textContent = "PAGE " + format(page) + " / " + format(total);
       status.textContent = "Showing posts " + (first + 1) + "–" + end + " of " + cards.length;
       if (changed && moveFocus) {
         const title = cards[first].querySelector("h2 a");
@@ -67,7 +63,7 @@
       }
     }
     controls.append(prev, ...numbers, next);
-    nav.append(header, controls, status);
+    nav.append(controls, status);
     feed.append(nav);
     select(1, false);
   }
