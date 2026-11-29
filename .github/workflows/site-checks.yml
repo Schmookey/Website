@@ -75,7 +75,10 @@ jobs:
       - name: Test Blog and Music archive filtering and safe cards
         run: node tests/test_archive_home_cards.js
       - name: Verify journal headings and cards match homepage only in centre content
-        run: python -m unittest discover -s tests -p 'test_journal_home_centre.py' -v
+        run: |
+          python -m unittest discover -s tests -p 'test_journal_home_centre.py' -v
+          python -m unittest discover -s tests -p 'test_media_journal.py' -v
+          node --check assets/js/media-journal.js
       - name: Verify homepage Latest Updates 16-bit styling is strictly scoped
         run: python -m unittest discover -s tests -p 'test_home_latest_updates_style.py' -v
       - name: Verify home followed-blog article panels

@@ -237,6 +237,7 @@ SITEMAP_PAGES = (
     ("/", "index.html"),
     ("/about.html", "about.html"),
     ("/now.html", "now.html"),
+    ("/media-journal.html", "media-journal.html"),
     ("/listening.html", "listening.html"),
     ("/now-watching.html", "now-watching.html"),
     ("/blog/", "blog/index.html"),

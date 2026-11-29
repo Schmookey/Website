@@ -29,6 +29,10 @@ class NeocitiesStagingTests(unittest.TestCase):
             destination = Path(temporary) / "public"
             files = stager.stage(destination)
             self.assertIn("index.html", files)
+            self.assertIn("media-journal.html", files)
+            self.assertIn("assets/data/reading-history.json", files)
+            self.assertIn("assets/js/media-journal.js", files)
+            self.assertIn("assets/css/media-journal.css", files)
             self.assertIn("assets/css/style.css", files)
             self.assertIn("assets/fonts/PressStart2P-Regular.ttf", files)
             self.assertIn("assets/fonts/OFL.txt", files)
