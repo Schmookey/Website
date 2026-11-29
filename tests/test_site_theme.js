@@ -140,3 +140,34 @@ assert.ok(darkRules.includes(baseMetric + " {\n  background: var(--megadrive-car
 assert.ok(darkRules.includes(articleMetric + " {\n  background: transparent;"));
 assert.ok(darkRules.indexOf(baseMetric) < darkRules.indexOf(articleMetric));
 console.log("PASS: HUD background exception is not overridden by grouped selector specificity");
+
+/* Check the approved NES secondary surfaces without changing the base
+   console tokens, dark palette, or existing article HUD/quotation rules. */
+const lightRules = css.slice(0, css.indexOf("EUROPEAN SEGA MEGA DRIVE II — DARK PALETTE"));
+for (const [selector, background] of [
+  [".site-search-suggestions", "var(--snes-panel)"],
+  [".site-search-result", "var(--snes-card)"],
+  [".post-tags .p-category", "var(--snes-card)"],
+  [".video-embed .video-load", "var(--snes-card)"]
+]) {
+  assert.ok(lightRules.includes('html[data-schmookey-theme="light"] body ' + selector + " {\n  background: " + background + ";"), selector);
+}
+assert.match(lightRules, /\.site-search-suggestions a\.site-search-active\s*\{\s*background: var\(--snes-card\);\s*color: var\(--snes-ink\) !important;/);
+assert.match(lightRules, /\.button-share \.copy-button:active\s*\{\s*background: var\(--snes-red-dark\);\s*color: #fff;/);
+assert.match(lightRules, /\.trakt-pending-label\s*\{\s*color: var\(--snes-muted\);/);
+assert.match(lightRules, /\.site-theme-toggle:focus-visible\s*\{\s*outline-color: var\(--snes-red-dark\);/);
+function luminance(hex) {
+  return hex.match(/../g).map(x => parseInt(x,16)/255)
+    .map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4)
+    .reduce((sum,v,i) => sum+v*[.2126,.7152,.0722][i],0);
+}
+function contrast(a,b) {
+  const values = [luminance(a),luminance(b)].sort((x,y)=>y-x);
+  return (values[0]+.05)/(values[1]+.05);
+}
+for (const [foreground,background] of [
+  ["ffffff","d83c3c"], ["000000","d83c3c"], ["ffffff","912020"],
+  ["303030","dad7d2"], ["303030","c9c7c3"], ["912020","eeece7"],
+  ["912020","dad7d2"]
+]) assert.ok(contrast(foreground,background)>=4.5, foreground+" on "+background);
+console.log("PASS: NES secondary surfaces, red hover/focus accents and representative text contrast");
