@@ -51,3 +51,10 @@ html[data-schmookey-theme="light"] body .media-journal .trakt-live-card,
 .media-journal a:focus-visible,.media-journal button:focus-visible {outline:3px solid var(--mj-accent);outline-offset:3px;}
 @media(max-width:580px) {.media-journal .media-journal-header,.media-journal .media-journal-section-header {padding:12px;} .media-journal .listen-entry,.media-journal .trakt-live-card,.media-journal .media-book-card {padding:10px;}}
 @media(prefers-reduced-motion:reduce){.media-journal *{scroll-behavior:auto;transition:none;}}
+
+/* Journal navigation: equal chunky inventory buttons, scoped to this page. */
+.media-journal .media-journal-jumps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.media-journal .media-journal-jumps a {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:76px;text-align:center;padding:8px 3px;overflow-wrap:anywhere;}
+.media-journal .media-journal-jumps img {display:block;width:24px;height:24px;image-rendering:pixelated;flex:none;}
+.media-journal .media-journal-jumps a[aria-selected="true"] {border-color:var(--mj-accent);box-shadow:inset 3px 3px 0 var(--mj-shadow);text-decoration:none;}
+.media-journal .media-journal-section[hidden] {display:none!important;}
