@@ -7,6 +7,37 @@
   font-display: swap;
 }
 
+/* Atkinson Hyperlegible Next — local fonts, SIL OFL 1.1.
+   See /assets/fonts/AtkinsonHyperlegibleNext-OFL.txt. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/assets/fonts/AtkinsonHyperlegibleNext-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/assets/fonts/AtkinsonHyperlegibleNext-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/assets/fonts/AtkinsonHyperlegibleNext-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/assets/fonts/AtkinsonHyperlegibleNext-BoldItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* =========================================
 GLOBAL RESET
 ========================================= */
@@ -26,10 +57,26 @@ body{
 }
 
 body{
-  font-family:"Press Start 2P", monospace;
+  font-family:"Atkinson Hyperlegible Next", Arial, sans-serif;
   background:#0b0f1f;
   color:#e6ecff;
   line-height:1.6;
+}
+
+/* Keep retro headings and controls; general prose uses the reading font.
+   Existing component-specific font choices (e.g. code, trading card,
+   gallery controls and status counters) remain intentionally distinct. */
+h1, h2, h3, h4, h5, h6,
+.retro-post-hud .post-title,
+.footer nav a,
+.footer-btn,
+.read-more {
+  font-family: "Press Start 2P", monospace;
+}
+.post-container .e-content,
+.post-container .comments-panel,
+.post-container .post-image figcaption {
+  font-family: "Atkinson Hyperlegible Next", Arial, sans-serif;
 }
 
 img,
@@ -675,9 +722,12 @@ body.dark .hud-clock {
 RETRO BLOG CONTENT SPACING
 ===================================== */
 
+.post-container .e-content {
+  font-size: 0.75rem;
+}
 .post-container .e-content p{
   margin-bottom:16px;
-  font-size:11px;
+  font-size:0.75rem;
   line-height:1.8;
 }
 
@@ -774,7 +824,7 @@ POST MEDIA (IMAGE + VIDEO)
 
 .video-embed .video-load-title,
 .video-embed .video-load-note{
-  font-family:Arial,sans-serif;
+  font-family:"Atkinson Hyperlegible Next", Arial, sans-serif;
   font-size:14px;
 }
 
@@ -2996,7 +3046,7 @@ body.light .trakt-live-widget .trakt-about-card {
   border-radius:9px;
   background:#111526;
   color:#fff;
-  font-family:Arial, sans-serif;
+  font-family:"Atkinson Hyperlegible Next", Arial, sans-serif;
   font-size:15px;
   overflow:visible;
 }
@@ -3018,7 +3068,7 @@ body.light .trakt-live-widget .trakt-about-card {
   border:2px solid #53596e;
   border-radius:5px;
   padding:10px 8px;
-  font-family:Arial,sans-serif;
+  font-family:"Atkinson Hyperlegible Next", Arial, sans-serif;
   font-size:16px;
 }
 .site-search-widget input::placeholder{color:#515151}
@@ -3028,7 +3078,7 @@ body.light .trakt-live-widget .trakt-about-card {
   border-radius:5px;
   background:#a60d1e;
   color:#fff;
-  font-family:Arial,sans-serif;
+  font-family:"Atkinson Hyperlegible Next", Arial, sans-serif;
   font-size:14px;
   font-weight:700;
   min-height:42px;
@@ -3062,7 +3112,7 @@ body.light .trakt-live-widget .trakt-about-card {
 .site-search-suggestions a.site-search-active{color:#fff;text-decoration:underline;background:#30344b}
 .site-search-category{
   display:inline-block;
-  font-family:Arial,sans-serif;
+  font-family:"Atkinson Hyperlegible Next", Arial, sans-serif;
   font-size:12px;
   color:#a7c8ff;
   margin-top:4px;
@@ -3075,13 +3125,13 @@ body.light .trakt-live-widget .trakt-about-card {
   gap:10px;
   align-items:end;
   margin:18px 0 25px;
-  font-family:Arial,sans-serif;
+  font-family:"Atkinson Hyperlegible Next", Arial, sans-serif;
 }
 .site-search-page-form label{font-size:14px;grid-row:1}
 .site-search-page-form input,.site-search-page-form select,.site-search-page-form button{grid-row:2}
 .site-search-results{
   min-height:160px;
-  font-family:Arial,sans-serif;
+  font-family:"Atkinson Hyperlegible Next", Arial, sans-serif;
   font-size:16px;
   line-height:1.65;
 }
@@ -3158,7 +3208,7 @@ body.light .trakt-live-widget .trakt-about-card {
   list-style:none;
   padding:10px 1px;
   border-bottom:1px solid #1e40ff;
-  font-family:Arial,sans-serif;
+  font-family:"Atkinson Hyperlegible Next", Arial, sans-serif;
   font-size:14px;
   line-height:1.45;
 }
@@ -3355,7 +3405,7 @@ body.light .trakt-live-widget .trakt-about-card {
   border-radius:5px;
   background:#fff;
   color:#0b0f1f;
-  font-family:Arial,sans-serif;
+  font-family:"Atkinson Hyperlegible Next", Arial, sans-serif;
   font-size:15px;
   box-sizing:border-box;
 }
@@ -3765,7 +3815,7 @@ body.light .trakt-live-widget .trakt-about-card {
   font:14px/1.8 "Press Start 2P",monospace;
 }
 .notes-heading p{
-  font:14px/1.65 Arial,sans-serif;
+  font:14px/1.65 "Atkinson Hyperlegible Next", Arial, sans-serif;
   color:#e6ecff;
   margin:0 0 12px;
 }
@@ -3782,7 +3832,7 @@ body.light .trakt-live-widget .trakt-about-card {
   border:1px solid #445a9d;
   border-radius:5px;
   padding:14px;
-  font:15px/1.7 Arial,sans-serif;
+  font:15px/1.7 "Atkinson Hyperlegible Next", Arial, sans-serif;
 }
 .notes-stream .h-entry .dt-published{
   display:block;
@@ -3797,7 +3847,7 @@ body.light .trakt-live-widget .trakt-about-card {
   border-radius:5px;
   background:#111827;
   color:#e6ecff;
-  font:15px/1.7 Arial,sans-serif;
+  font:15px/1.7 "Atkinson Hyperlegible Next", Arial, sans-serif;
 }
 
 /* Note attachments: scoped to Notes only, responsive and caption-ready. */

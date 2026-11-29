@@ -14,6 +14,11 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 ROOT_FILES = {
     "assets/fonts/PressStart2P-Regular.ttf", "assets/fonts/OFL.txt",
+    "assets/fonts/AtkinsonHyperlegibleNext-Regular.ttf",
+    "assets/fonts/AtkinsonHyperlegibleNext-Bold.ttf",
+    "assets/fonts/AtkinsonHyperlegibleNext-Italic.ttf",
+    "assets/fonts/AtkinsonHyperlegibleNext-BoldItalic.ttf",
+    "assets/fonts/AtkinsonHyperlegibleNext-OFL.txt",
     "404.html", "BingSiteAuth.xml", "about.html", "atom.xml",
     "blog-archive.html", "changelog.html", "feed.json", "feed.xml",
     "index.html", "listening.html", "music-archive.html", "search.html",
