@@ -24,7 +24,10 @@ jobs:
         with:
           node-version: '22'
       - name: Install static-check dependencies
-        run: python -m pip install lxml tinycss2 Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxml2-dev libxslt1-dev
+          python -m pip install lxml tinycss2 Pillow
       - name: Generate Notes pages and feeds from metadata
         run: python scripts/build_notes.py
       - name: Generate public feeds and post cards from metadata
