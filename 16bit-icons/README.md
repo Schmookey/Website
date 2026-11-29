@@ -13,10 +13,10 @@ An evolving collection of retro pixel-art SVGs used on [schmookey.xyz](https://s
 
 ## Inventory and status
 
-| Book | Cassette | Coffee | Energy | Game Controller | Sleep | Waypoint |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [<img src="inventory/book.svg" width="48" height="48" alt="Book">](inventory/book.svg) | [<img src="inventory/cassette.svg" width="48" height="48" alt="Cassette">](inventory/cassette.svg) | [<img src="inventory/coffee.svg" width="48" height="48" alt="Coffee">](inventory/coffee.svg) | [<img src="inventory/energy.svg" width="48" height="48" alt="Energy">](inventory/energy.svg) | [<img src="inventory/game-controller.svg" width="48" height="48" alt="Game Controller">](inventory/game-controller.svg) | [<img src="inventory/sleep.svg" width="48" height="48" alt="Sleep">](inventory/sleep.svg) | [<img src="inventory/waypoint.svg" width="48" height="48" alt="Waypoint">](inventory/waypoint.svg) |
-| [SVG](inventory/book.svg) | [SVG](inventory/cassette.svg) | [SVG](inventory/coffee.svg) | [SVG](inventory/energy.svg) | [SVG](inventory/game-controller.svg) | [SVG](inventory/sleep.svg) | [SVG](inventory/waypoint.svg) |
+| Book | Cassette | Coffee | Energy | Game Controller | Sleep | Waypoint | VHS |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| [<img src="inventory/book.svg" width="48" height="48" alt="Book">](inventory/book.svg) | [<img src="inventory/cassette.svg" width="48" height="48" alt="Cassette">](inventory/cassette.svg) | [<img src="inventory/coffee.svg" width="48" height="48" alt="Coffee">](inventory/coffee.svg) | [<img src="inventory/energy.svg" width="48" height="48" alt="Energy">](inventory/energy.svg) | [<img src="inventory/game-controller.svg" width="48" height="48" alt="Game Controller">](inventory/game-controller.svg) | [<img src="inventory/sleep.svg" width="48" height="48" alt="Sleep">](inventory/sleep.svg) | [<img src="inventory/waypoint.svg" width="48" height="48" alt="Waypoint">](inventory/waypoint.svg) | [<img src="inventory/vhs.svg" width="48" height="48" alt="VHS">](inventory/vhs.svg) |
+| [SVG](inventory/book.svg) | [SVG](inventory/cassette.svg) | [SVG](inventory/coffee.svg) | [SVG](inventory/energy.svg) | [SVG](inventory/game-controller.svg) | [SVG](inventory/sleep.svg) | [SVG](inventory/waypoint.svg) | [SVG](inventory/vhs.svg) |
 
 ## HUD — dark
 
