@@ -723,11 +723,11 @@ RETRO BLOG CONTENT SPACING
 ===================================== */
 
 .post-container .e-content {
-  font-size: 0.75rem;
+  font-size: 1rem;
 }
 .post-container .e-content p{
   margin-bottom:16px;
-  font-size:0.75rem;
+  font-size:1rem;
   line-height:1.8;
 }
 

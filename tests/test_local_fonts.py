@@ -37,7 +37,8 @@ class LocalFontTests(unittest.TestCase):
                 self.assertEqual(data[:4], b"\x00\x01\x00\x00")
                 self.assertIn(f'url("/assets/fonts/{name}")', css)
         self.assertIn('font-family:"Atkinson Hyperlegible Next", Arial, sans-serif;', css)
-        self.assertRegex(css, r"\.post-container \.e-content p\s*\{[^}]*font-size:\s*0\.75rem;")
+        self.assertRegex(css, r"\.post-container \.e-content\s*\{[^}]*font-size:\s*1rem;")
+        self.assertRegex(css, r"\.post-container \.e-content p\s*\{[^}]*font-size:\s*1rem;")
         self.assertRegex(css, r"\.retro-post-hud \.post-title,[\s\S]*?font-family: \"Press Start 2P\", monospace;")
 
     def test_no_external_google_font_requests(self):
