@@ -21,7 +21,7 @@ ROOT_FILES = {
     "assets/fonts/AtkinsonHyperlegibleNext-OFL.txt",
     "404.html", "BingSiteAuth.xml", "about.html", "atom.xml",
     "blog-archive.html", "changelog.html", "feed.json", "feed.xml",
-    "index.html", "listening.html", "media-journal.html", "music-archive.html", "search.html",
+    "index.html", "listening.html", "media-journal.html", "resources.html", "music-archive.html", "search.html",
     "now-watching.html", "now.html", "offline.html", "privacy.html",
     "robots.txt", "site.webmanifest", "sitemap.xml", "webrings.html",
     "android-chrome-192x192.png", "android-chrome-512x512.png",

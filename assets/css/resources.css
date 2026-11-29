@@ -1,0 +1,25 @@
+/* Resources only: matches the Media Journal's chunky two-theme styling. */
+.resources-page {--r-bg:#121212;--r-card:#171717;--r-frame:#3061e3;--r-accent:#d82e35;--r-ink:#f6f6f6;--r-muted:#c8c8c8;--r-shadow:#000;min-width:0;font-family:"Atkinson Hyperlegible Next",Arial,sans-serif;}
+html[data-schmookey-theme="light"] .resources-page {--r-bg:#eeece7;--r-card:#dad7d2;--r-frame:#343437;--r-accent:#d83c3c;--r-ink:#000;--r-muted:#303030;--r-shadow:#777674;}
+.resources-page .resource-header,.resources-page .resource-panel {background:var(--r-bg);color:var(--r-ink);border:3px solid var(--r-frame);border-bottom:5px solid var(--r-accent);box-shadow:4px 4px 0 var(--r-shadow);padding:18px;margin:0 0 18px;min-width:0;}
+.resources-page .resource-overline {font-size:12px;color:var(--r-muted);}
+.resources-page h1 {font:400 clamp(18px,3vw,28px)/1.5 "Press Start 2P",monospace;margin:0 0 10px;}
+.resources-page h2 {font:400 16px/1.6 "Press Start 2P",monospace;margin:0 0 12px;overflow-wrap:anywhere;}
+.resources-page h3 {font:700 1rem/1.5 "Atkinson Hyperlegible Next",Arial,sans-serif;margin:16px 0 8px;}
+.resources-page p {font-size:15px;line-height:1.55;}
+.resources-page a {color:var(--r-ink);}
+.resources-page .resource-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;}
+.resources-page .resource-tabs a {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:76px;text-align:center;padding:8px 3px;overflow-wrap:anywhere;background:var(--r-card);color:var(--r-ink);border:2px solid var(--r-frame);box-shadow:inset 1px 1px 0 var(--r-muted),3px 3px 0 var(--r-shadow);text-decoration:none;font-size:14px;font-weight:700;}
+.resources-page .resource-tabs a[aria-selected="true"] {border-color:var(--r-accent);box-shadow:inset 3px 3px 0 var(--r-shadow);}
+.resources-page .resource-tabs img {width:24px;height:24px;image-rendering:pixelated;}
+.resources-page .resource-panel[hidden] {display:none!important;}
+.resources-page .resource-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));gap:10px;}
+.resources-page .resource-tile {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;min-width:0;min-height:100px;padding:8px 4px;background:var(--r-card);color:var(--r-ink);border:2px solid var(--r-frame);box-shadow:2px 2px 0 var(--r-shadow);text-decoration:none;font-size:13px;overflow-wrap:anywhere;}
+.resources-page .resource-tile:hover,.resources-page .resource-tabs a:hover {text-decoration:underline;}
+.resources-page .resource-tile img {object-fit:contain;image-rendering:pixelated;flex:none;}
+.resources-page .resource-icons img {width:48px;height:48px;}
+.resources-page .resource-pins img {width:88px;height:31px;}
+.resources-page .resource-tile small {font-size:11px;}
+.resources-page .resource-light-preview .resource-tile {background:#e4e3ea;color:#171725;}
+.resources-page a:focus-visible {outline:3px solid var(--r-accent);outline-offset:3px;}
+@media(max-width:580px){.resources-page .resource-header,.resources-page .resource-panel{padding:12px;}.resources-page .resource-tabs{gap:5px;}}
