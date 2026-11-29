@@ -5,7 +5,7 @@
   "use strict";
   const PROFILE = "https://app.trakt.tv/profile/Pati3nt_Z3ro";
   const MAX_ENTRIES = 30;
-  // GitHub Actions refreshes this public file every six hours. Fetching it from
+  // GitHub Actions refreshes this public file on its existing schedule. Fetching it from
   // Neocities needs no Trakt/TMDb credentials, OAuth, or Neocities deployment.
   const LIVE_HISTORY = "https://raw.githubusercontent.com/Schmookey/Website/main/assets/data/trakt-history.json";
   const LOCAL_HISTORY = "/assets/data/trakt-history.json";
@@ -197,8 +197,11 @@
           [pendingNotice(true)]));
       }
       if (journal) {
+        const configuredLimit = Number(journal.dataset?.journalLimit);
+        const limit = Number.isInteger(configuredLimit) && configuredLimit > 0 && configuredLimit <= MAX_ENTRIES
+          ? configuredLimit : MAX_ENTRIES;
         journal.replaceChildren(...(items.length ?
-          items.slice(0, MAX_ENTRIES).map(item => renderCard(item,false)) :
+          items.slice(0, limit).map(item => renderCard(item,false)) :
           [pendingNotice(false)]));
       }
     } catch (error) {

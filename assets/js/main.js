@@ -1001,6 +1001,9 @@ async function loadListeningJournal(username, limit = 100) {
 
   if (!container) return;
 
+  const configuredLimit = Number(container.dataset?.journalLimit);
+  if (Number.isInteger(configuredLimit) && configuredLimit > 0 && configuredLimit <= 100) limit = configuredLimit;
+  const includeRepeats = container.dataset?.includeRepeats === "true";
   const url = `https://api.listenbrainz.org/1/user/${encodeURIComponent(username)}/listens?count=${limit}`;
 
   // A journal load must not hang indefinitely or require a full-page refresh.
@@ -1029,21 +1032,21 @@ async function loadListeningJournal(username, limit = 100) {
     const seen = new Set();
     const uniqueListens = [];
 
-    for (const listen of listens) {
+    for (const listen of listens.slice(0, limit)) {
       const track = (listen.track_metadata?.track_name || "Unknown track").trim();
       const artist = (listen.track_metadata?.artist_name || "Unknown artist").trim();
       const release = (listen.track_metadata?.release_name || "").trim();
 
       const key = `${track}::${artist}::${release}`.toLowerCase();
 
-      if (!seen.has(key)) {
+      if (includeRepeats || !seen.has(key)) {
         seen.add(key);
         uniqueListens.push(listen);
       }
     }
 
     if (countEl) {
-      countEl.textContent = `${uniqueListens.length} UNIQUE ENTRIES`;
+      countEl.textContent = `${uniqueListens.length} ${includeRepeats ? "RECENT LISTENS" : "UNIQUE ENTRIES"}`;
     }
 
     const grouped = {};

@@ -1,0 +1,53 @@
+/* Combined Media Journal only. Shared widgets and other pages are untouched. */
+.media-journal {
+  --mj-bg:#121212; --mj-card:#171717; --mj-frame:#3061e3; --mj-accent:#d82e35;
+  --mj-ink:#f6f6f6; --mj-muted:#c8c8c8; --mj-shadow:#000;
+  min-width:0; font-family:"Atkinson Hyperlegible Next",Arial,sans-serif;
+}
+html[data-schmookey-theme="light"] .media-journal {
+  --mj-bg:#eeece7; --mj-card:#dad7d2; --mj-frame:#343437; --mj-accent:#d83c3c;
+  --mj-ink:#000; --mj-muted:#303030; --mj-shadow:#777674;
+}
+.media-journal .media-journal-header,
+.media-journal .media-journal-section-header {
+  background:var(--mj-bg); color:var(--mj-ink); border:3px solid var(--mj-frame);
+  border-bottom:5px solid var(--mj-accent); box-shadow:4px 4px 0 var(--mj-shadow);
+  padding:18px; margin:0 0 16px;
+}
+.media-journal .media-journal-overline {font-size:12px;color:var(--mj-muted);margin-bottom:8px;}
+.media-journal .media-journal-header h1 {font:400 clamp(18px,3vw,28px)/1.5 "Press Start 2P",monospace;margin:0 0 10px;}
+.media-journal .media-journal-header p {font-size:15px;}
+.media-journal .media-journal-jumps {display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.media-journal .media-journal-jumps a {background:var(--mj-card);color:var(--mj-ink);border:2px solid var(--mj-frame);padding:8px 12px;box-shadow:inset 1px 1px 0 var(--mj-muted),3px 3px 0 var(--mj-shadow);text-decoration:none;font-size:14px;font-weight:700;}
+.media-journal .media-journal-jumps a:hover {text-decoration:underline;}
+.media-journal .media-journal-section {margin:0 0 32px;scroll-margin-top:12px;}
+.media-journal .media-journal-section-header h2 {font:400 16px/1.6 "Press Start 2P",monospace;margin:0 0 5px;}
+.media-journal .media-journal-section-header p,.media-journal .media-journal-source {font-size:14px;color:var(--mj-muted);}
+.media-journal .media-journal-source {margin:0 0 12px;}
+.media-journal .media-journal-source a,.media-journal .media-book-title a {color:var(--mj-ink);text-decoration:underline;}
+html[data-schmookey-theme="dark"] body .media-journal .listen-entry,
+html[data-schmookey-theme="light"] body .media-journal .listen-entry,
+html[data-schmookey-theme="dark"] body .media-journal .trakt-live-card,
+html[data-schmookey-theme="light"] body .media-journal .trakt-live-card,
+.media-journal .media-book-card {
+  background:var(--mj-card);color:var(--mj-ink);border:2px solid var(--mj-frame);border-left:6px solid var(--mj-accent);
+  border-radius:0;box-shadow:3px 3px 0 var(--mj-shadow);padding:14px;margin:0 0 12px;min-width:0;
+}
+.media-journal .listen-entry-title,.media-journal .trakt-live-title,.media-journal .media-book-title {
+  font:700 1rem/1.45 "Atkinson Hyperlegible Next",Arial,sans-serif;color:var(--mj-ink);letter-spacing:normal;
+  border-bottom:1px solid var(--mj-frame);padding-bottom:6px;margin:0 0 6px;overflow-wrap:anywhere;
+}
+.media-journal .trakt-live-title a {color:inherit;}
+.media-journal .listen-entry-meta,.media-journal .trakt-live-details,.media-journal .media-book-details {font-size:.875rem;line-height:1.5;color:var(--mj-ink);}
+.media-journal .listen-entry-time,.media-journal .trakt-live-date,.media-journal .trakt-live-type,.media-journal .media-book-status,.media-journal .media-book-date {font-size:.75rem;color:var(--mj-muted);}
+.media-journal .listen-day-heading {font:700 .75rem/1.5 "Atkinson Hyperlegible Next",Arial,sans-serif;background:transparent;color:var(--mj-muted);border:0;border-bottom:1px solid var(--mj-frame);box-shadow:none;padding:6px 0;}
+.media-journal .listen-entry-cover {width:72px;height:72px;object-fit:contain;flex:none;}
+.media-journal .trakt-live-poster,.media-journal .media-book-cover,.media-journal .media-book-placeholder {width:72px;min-width:72px;max-height:108px;object-fit:contain;align-self:start;}
+.media-journal .media-book-card {display:flex;gap:14px;align-items:flex-start;}
+.media-journal .media-book-copy {min-width:0;flex:1;}
+.media-journal .media-book-placeholder {background:var(--mj-bg);display:grid;place-items:center;min-height:96px;font-size:12px;}
+.media-journal .media-recent-heading {font:700 1rem/1.5 "Atkinson Hyperlegible Next",Arial,sans-serif;margin:16px 0 8px;}
+.media-journal .media-journal-empty {font-size:.875rem;color:var(--mj-muted);padding:8px 0;}
+.media-journal a:focus-visible,.media-journal button:focus-visible {outline:3px solid var(--mj-accent);outline-offset:3px;}
+@media(max-width:580px) {.media-journal .media-journal-header,.media-journal .media-journal-section-header {padding:12px;} .media-journal .listen-entry,.media-journal .trakt-live-card,.media-journal .media-book-card {padding:10px;}}
+@media(prefers-reduced-motion:reduce){.media-journal *{scroll-behavior:auto;transition:none;}}
