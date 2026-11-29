@@ -427,6 +427,140 @@ html[data-schmookey-theme="light"] body figure.post-image figcaption {
 }
 
 
+/* NES consistency pass: secondary UI surfaces, controls and text.
+   Keep each selector narrowly scoped to light mode. Original article HUD,
+   quotation, artwork, icons, badge images, trading card and pagination
+   retain their established styles. */
+html[data-schmookey-theme="light"] body .site-search-suggestions {
+  background: var(--snes-panel);
+  border-color: var(--snes-border);
+  color: var(--snes-ink);
+}
+html[data-schmookey-theme="light"] body .site-search-suggestions li {
+  border-bottom-color: var(--snes-shadow);
+}
+html[data-schmookey-theme="light"] body .site-search-suggestions a,
+html[data-schmookey-theme="light"] body .site-search-result a {
+  color: var(--snes-red-dark) !important;
+}
+html[data-schmookey-theme="light"] body .site-search-suggestions a:hover,
+html[data-schmookey-theme="light"] body .site-search-suggestions a.site-search-active {
+  background: var(--snes-card);
+  color: var(--snes-ink) !important;
+}
+html[data-schmookey-theme="light"] body .site-search-category {
+  color: var(--snes-muted);
+}
+html[data-schmookey-theme="light"] body .site-search-result {
+  background: var(--snes-card);
+  border-color: var(--snes-border);
+  color: var(--snes-ink);
+}
+html[data-schmookey-theme="light"] body .site-search-result a:hover,
+html[data-schmookey-theme="light"] body .site-search-result a:focus-visible {
+  color: var(--snes-ink) !important;
+}
+html[data-schmookey-theme="light"] body .site-search-widget :is(a,input,button):focus-visible,
+html[data-schmookey-theme="light"] body .site-search-page-form :is(input,select,button):focus-visible,
+html[data-schmookey-theme="light"] body .site-search-result a:focus-visible,
+html[data-schmookey-theme="light"] body .button-share .copy-button:focus-visible,
+html[data-schmookey-theme="light"] body .menu .site-theme-toggle:focus-visible {
+  outline-color: var(--snes-red-dark);
+}
+html[data-schmookey-theme="light"] body .site-search-widget mark,
+html[data-schmookey-theme="light"] body .site-search-results mark {
+  background: #f5dce0;
+  color: var(--snes-ink);
+}
+html[data-schmookey-theme="light"] body .related-entry,
+html[data-schmookey-theme="light"] body .sidebar.right .webring .article {
+  background: var(--snes-card);
+  border-color: var(--snes-border);
+  color: var(--snes-ink);
+  box-shadow: inset 1px 1px 0 #fff, inset -2px -2px 0 var(--snes-shadow);
+}
+html[data-schmookey-theme="light"] body .related-entry a,
+html[data-schmookey-theme="light"] body .sidebar.right .webring .article .title a {
+  color: var(--snes-ink) !important;
+}
+html[data-schmookey-theme="light"] body .related-entry:hover,
+html[data-schmookey-theme="light"] body .post-card:focus-within {
+  border-color: var(--snes-red-dark) !important;
+}
+html[data-schmookey-theme="light"] body .related-entry a:hover,
+html[data-schmookey-theme="light"] body .article-layout .article-sidebar-list a:hover,
+html[data-schmookey-theme="light"] body .sidebar.right .webring .article .title a:hover {
+  color: var(--snes-red-dark) !important;
+}
+html[data-schmookey-theme="light"] body .sidebar.right .webring .article :is(.summary,.source,.date,.attribution,.source a,.attribution a) {
+  color: var(--snes-muted);
+}
+html[data-schmookey-theme="light"] body .post-tags .p-category {
+  background: var(--snes-card);
+  border-color: var(--snes-border);
+  color: var(--snes-ink);
+}
+html[data-schmookey-theme="light"] body .post-tags .p-category:hover {
+  background: var(--snes-panel);
+  border-color: var(--snes-red-dark);
+}
+html[data-schmookey-theme="light"] body .button-share .copy-button:hover,
+html[data-schmookey-theme="light"] body .button-share .copy-button:active {
+  background: var(--snes-red-dark);
+  color: #fff;
+}
+html[data-schmookey-theme="light"] body .button-share .copy-button {
+  box-shadow: 0 3px 0 var(--snes-shadow);
+}
+html[data-schmookey-theme="light"] body .listening-intro,
+html[data-schmookey-theme="light"] body .listening-status,
+html[data-schmookey-theme="light"] body .trakt-pending-label {
+  color: var(--snes-muted);
+}
+html[data-schmookey-theme="light"] body .watching-page .listening-hud,
+html[data-schmookey-theme="light"] body .listening-page .listening-hud {
+  box-shadow: inset 1px 1px 0 #fff, inset -2px -2px 0 var(--snes-shadow);
+}
+html[data-schmookey-theme="light"] body .listening-hud span {
+  background: var(--snes-panel);
+  border-color: var(--snes-shadow);
+}
+html[data-schmookey-theme="light"] body .listen-entry-cover,
+html[data-schmookey-theme="light"] body .trakt-live-poster {
+  background: var(--snes-panel);
+}
+html[data-schmookey-theme="light"] body .trakt-live-placeholder {
+  color: var(--snes-muted);
+}
+html[data-schmookey-theme="light"] body .jrpg-window {
+  background: var(--snes-panel);
+  border-color: var(--snes-border);
+  color: var(--snes-ink);
+}
+html[data-schmookey-theme="light"] body .video-embed {
+  border-color: var(--snes-border);
+}
+html[data-schmookey-theme="light"] body .video-embed .video-load {
+  background: var(--snes-card);
+  color: var(--snes-ink);
+}
+html[data-schmookey-theme="light"] body .video-embed .video-load-icon {
+  color: var(--snes-red-dark);
+}
+html[data-schmookey-theme="light"] body .video-embed .video-load-note {
+  color: var(--snes-muted);
+}
+/* Use the same neutral bevel on keyboard focus as on hover, without
+   changing the dimensions, animation or existing outline geometry. */
+html[data-schmookey-theme="light"] body :is(
+  #site-updates > .activity-card, #archive-list > .archive-entry,
+  .changelog-main > .changelog-card, .now-16bit-card,
+  .listening-log .listen-entry, #trakt-history > .trakt-live-card,
+  .trophy-grid > .trophy
+):focus-within {
+  box-shadow: 5px 5px 0 var(--snes-shadow), inset 0 0 0 2px var(--snes-red-dark) !important;
+}
+
 /* ==========================================================
    EUROPEAN SEGA MEGA DRIVE II — DARK PALETTE REFINEMENT
    Approximate charcoal-black console, red Power/Reset buttons,
