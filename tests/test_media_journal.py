@@ -18,6 +18,17 @@ class MediaJournalTests(unittest.TestCase):
         self.assertIsInstance(json.loads((ROOT/"assets/data/reading-history.json").read_text()), list)
         for script in ("main.js","trakt-history.js","media-journal.js"):
             self.assertTrue(doc.xpath('//script[@src=$src]',src="/assets/js/"+script))
+    def test_media_tab_markup(self):
+        doc = html.parse(str(ROOT / "media-journal.html"))
+        links = doc.xpath('//nav[contains(@class,"media-journal-jumps")]/a')
+        self.assertEqual([a.get("href") for a in links], ["#listening","#watching","#reading"])
+        for a, icon in zip(links, ("cassette","vhs","book")):
+            self.assertEqual(a.get("id"), "media-tab-" + a.get("href")[1:])
+            self.assertEqual(a.xpath("img/@src"), ["/assets/images/" + icon + ".svg"])
+            self.assertEqual(a.xpath("img/@width"), ["24"])
+            self.assertEqual(a.xpath("img/@height"), ["24"])
+            self.assertTrue((ROOT / "assets/images" / (icon + ".svg")).is_file())
+        self.assertFalse(doc.xpath('//main[@id="media-journal"]/section[@hidden]'))
     def test_legacy_journals_and_about_remain(self):
         for filename, target in (("listening.html","listening-log"),("now-watching.html","trakt-history")):
             doc = html.parse(str(ROOT/filename))
