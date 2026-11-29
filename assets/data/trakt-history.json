@@ -1,7 +1,29 @@
 {
-  "generated_at": "2026-11-28T21:53:37+00:00",
+  "generated_at": "2026-11-29T02:08:41+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "The Newsroom",
+      "type": "TV Show",
+      "episode": "5/1",
+      "season": 1,
+      "episode_number": 7,
+      "year": 2012,
+      "link": "https://trakt.tv/shows/the-newsroom",
+      "cover": "https://image.tmdb.org/t/p/w200/pOC3DmU47X98Sv5vaPnmgjG30eY.jpg",
+      "watched_at": "2026-11-28T23:42:00.000Z"
+    },
+    {
+      "title": "The Newsroom",
+      "type": "TV Show",
+      "episode": "I'll Try to Fix You",
+      "season": 1,
+      "episode_number": 4,
+      "year": 2012,
+      "link": "https://trakt.tv/shows/the-newsroom",
+      "cover": "https://image.tmdb.org/t/p/w200/pOC3DmU47X98Sv5vaPnmgjG30eY.jpg",
+      "watched_at": "2026-11-28T22:49:00.000Z"
+    },
     {
       "title": "Have I Got News for You",
       "type": "TV Show",
@@ -309,28 +331,6 @@
       "link": "https://trakt.tv/shows/the-celebrity-traitors-uncloaked",
       "cover": "https://image.tmdb.org/t/p/w200/8AOr0ufWDn2pMtgdcXpoUYnnik7.jpg",
       "watched_at": "2026-10-31T00:08:00.000Z"
-    },
-    {
-      "title": "The Celebrity Traitors",
-      "type": "TV Show",
-      "episode": "Finale",
-      "season": 2,
-      "episode_number": 10,
-      "year": 2025,
-      "link": "https://trakt.tv/shows/the-celebrity-traitors",
-      "cover": "https://image.tmdb.org/t/p/w200/uziPOqxQotCE9g0wBgDvHCOvRhP.jpg",
-      "watched_at": "2026-10-30T23:18:00.000Z"
-    },
-    {
-      "title": "Have I Got News for You",
-      "type": "TV Show",
-      "episode": "Victoria Coren Mitchell, Julian Clary, Ava Santina Evans",
-      "season": 72,
-      "episode_number": 5,
-      "year": 1990,
-      "link": "https://trakt.tv/shows/have-i-got-news-for-you",
-      "cover": "https://image.tmdb.org/t/p/w200/gYrG6F8OXBa8C0Lfx10XaZsHKaw.jpg",
-      "watched_at": "2026-10-30T21:49:00.000Z"
     }
   ]
 }
