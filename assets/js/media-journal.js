@@ -3,6 +3,58 @@
   "use strict";
   const root = document.getElementById("media-journal");
   if (!root) return;
+  // Enhance ordinary fragment links into keyboard-accessible tabs. Without JS, all sections remain visible.
+  const nav = root.querySelector(".media-journal-jumps");
+  const ids = ["listening", "watching", "reading"];
+  const tabs = ids.map(id => document.getElementById("media-tab-" + id));
+  const panels = ids.map(id => document.getElementById(id));
+  if (nav && tabs.every(Boolean) && panels.every(Boolean)) {
+    nav.setAttribute("role", "tablist");
+    function select(index, updateHistory = false, focus = false) {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[i].hidden = !selected;
+      });
+      if (updateHistory && location.hash !== "#" + ids[index]) {
+        history.pushState(null, "", "#" + ids[index]);
+      }
+      if (focus) tabs[index].focus({preventScroll: true});
+    }
+    function syncHash() {
+      const index = ids.indexOf(location.hash.slice(1));
+      select(index < 0 ? 0 : index);
+    }
+    tabs.forEach((tab, i) => {
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", ids[i]);
+      panels[i].setAttribute("role", "tabpanel");
+      panels[i].setAttribute("aria-labelledby", tab.id);
+      panels[i].tabIndex = 0;
+      tab.addEventListener("click", event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        select(i, true);
+      });
+      tab.addEventListener("keydown", event => {
+        let next;
+        switch (event.key) {
+          case "ArrowRight": next = (i + 1) % tabs.length; break;
+          case "ArrowLeft": next = (i + tabs.length - 1) % tabs.length; break;
+          case "Home": next = 0; break;
+          case "End": next = tabs.length - 1; break;
+          case " ": case "Enter": next = i; break;
+          default: return;
+        }
+        event.preventDefault();
+        select(next, true, true);
+      });
+    });
+    syncHash();
+    window.addEventListener("popstate", syncHash);
+    window.addEventListener("hashchange", syncHash);
+  }
   const node = (tag, cls, text) => {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
