@@ -246,6 +246,7 @@ SITEMAP_PAGES = (
     ("/notes/", "notes/index.html"),
     ("/blog-archive.html", "blog-archive.html"),
     ("/music-archive.html", "music-archive.html"),
+    ("/resources.html", "resources.html"),
     ("/webrings.html", "webrings.html"),
     ("/changelog.html", "changelog.html"),
     ("/privacy.html", "privacy.html"),
