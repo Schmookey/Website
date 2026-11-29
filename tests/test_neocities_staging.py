@@ -49,6 +49,7 @@ class NeocitiesStagingTests(unittest.TestCase):
             self.assertFalse((destination / ".github").exists())
             self.assertFalse((destination / "scripts").exists())
             self.assertFalse((destination / "tests").exists())
+            self.assertFalse((destination / "font-collection").exists())
 
 
 if __name__ == "__main__":
