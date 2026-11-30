@@ -11,6 +11,13 @@
   },
   "items": [
     {
+      "id": "urn:schmookey:update:new-font-truncated-media-journal-new-resource-page:2026-11-30T09:30:00+00:00",
+      "url": "https://schmookey.xyz/changelog.html",
+      "title": "New font, Truncated media journal, New resource page",
+      "content_text": "Accessible font, smaller media log, resources in one page.",
+      "date_published": "2026-11-30T09:30:00Z"
+    },
+    {
       "id": "urn:schmookey:post:november_bits_and_pieces",
       "url": "https://schmookey.xyz/blog/posts/november_bits_and_pieces.html",
       "title": "November Bits and Pieces",
