@@ -47,22 +47,47 @@ function testOriginalSocialThreads() {
     source.indexOf("function getWebmentionTarget("));
   const mastodon = "https://mastodon.social/@schmookey/117695627152107862";
   const bluesky = "https://bsky.app/profile/did:plc:3dzh2wizpbqloeul6yluktfa/post/3n3ffj2il3c2v";
-  function anchor(href, hidden = false) {
-    return { href, getAttribute: () => href, closest: () => hidden ? {} : null };
-  }
-  function article(metadata, existing = [], hasDetails = true) {
-    const links = existing.map(url => anchor(url));
-    const details = {
-      querySelectorAll: () => links,
-      appendChild(p) {
-        const a = p.children[0];
-        a.getAttribute = () => a.href;
-        a.closest = () => null;
-        links.push(a);
+  function element(tag) {
+    const node = { tagName: tag.toUpperCase(), children: [], className: "", textContent: "",
+      parentElement: null, href: "", getAttribute() { return this.href; },
+      closest() { return this.hidden ? {} : null; },
+      get childElementCount() { return this.children.length; },
+      appendChild(child) {
+        child.remove();
+        this.children.push(child);
+        child.parentElement = this;
+      },
+      remove() {
+        if (this.parentElement) {
+          const siblings = this.parentElement.children;
+          siblings.splice(siblings.indexOf(this), 1);
+          this.parentElement = null;
+        }
       }
     };
+    node.classList = { add(...names) {
+      node.className = [...new Set([...node.className.split(/\s+/).filter(Boolean), ...names])].join(" ");
+    }};
+    return node;
+  }
+  function anchor(href, hidden = false) {
+    return Object.assign(element("a"), {href, hidden});
+  }
+  function article(metadata, existing = [], hasDetails = true) {
+    const details = element("details");
+    const findLinks = node => node.children.flatMap(child =>
+      child.tagName === "A" ? [child] : findLinks(child));
+    details.querySelectorAll = () => findLinks(details);
+    details.querySelector = () => details.children.find(node => node.className.includes("original-thread-options"));
+    const legacy = existing.map(url => Object.assign(anchor(url), {className: "u-syndication fediverse-thread-link", rel: "syndication"}));
+    for (const link of legacy) {
+      const p = element("p");
+      p.appendChild(link);
+      details.appendChild(p);
+    }
     return {
-      links,
+      details, legacy,
+      get links() { return findLinks(details); },
       querySelector: () => hasDetails ? details : null,
       querySelectorAll: () => metadata.map(url => anchor(url, true))
     };
@@ -78,7 +103,7 @@ function testOriginalSocialThreads() {
     URL,
     document: {
       querySelectorAll: () => [newer, older, unsyndicated, mastodonOnly, blueskyOnly, manualOnly, missingDetails],
-      createElement: () => ({children: [], appendChild(child) { this.children.push(child); }})
+      createElement: element
     }
   });
   vm.runInContext(code, ctx);
@@ -95,20 +120,28 @@ function testOriginalSocialThreads() {
   assert.deepEqual(newer.links.map(a => a.href), [mastodon, bluesky]);
   assert.deepEqual(newer.links.map(a => a.textContent), ["Open original thread on Mastodon", "Open original thread on Bluesky"]);
   assert.deepEqual(older.links.map(a => a.href), [mastodon, bluesky]);
-  assert.equal(older.links[0].textContent, undefined, "existing link preserved");
+  assert.equal(older.links[0], older.legacy[0], "existing node preserved");
+  assert.equal(older.links[0].rel, "syndication");
+  assert.equal(older.details.children.length, 1, "empty old paragraph removed");
+  assert.equal(newer.details.children.length, 1);
+  assert.equal(newer.details.children[0].className, "comment-options original-thread-options");
+  assert.equal(newer.details.children[0].children.length, 2);
+  assert.equal(unsyndicated.details.children.length, 0, "no empty button row");
   assert.equal(unsyndicated.links.length, 0);
   assert.equal(missingDetails.links.length, 0);
   assert.deepEqual(mastodonOnly.links.map(a => a.href), [mastodon]);
   assert.deepEqual(blueskyOnly.links.map(a => a.href), [bluesky]);
   assert.equal(manualOnly.links.length, 1);
   for (const a of newer.links) {
-    assert.equal(a.className, "fediverse-thread-link");
+    assert.equal(a.className, "fediverse-thread-link comment-button");
     assert.equal(a.target, "_blank");
     assert.equal(a.rel, "noopener noreferrer");
   }
   ctx.initOriginalSocialThreads();
   assert.equal(newer.links.length, 2, "initialisation is idempotent");
   assert.equal(older.links.length, 2);
+  assert.equal(older.details.children.length, 1);
+  assert.equal(newer.details.children.length, 1);
   assert.ok(source.includes("try { initOriginalSocialThreads(); }"));
 }
 
