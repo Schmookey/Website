@@ -248,7 +248,6 @@ SITEMAP_PAGES = (
     ("/listening.html", "listening.html"),
     ("/now-watching.html", "now-watching.html"),
     ("/blog/", "blog/index.html"),
-    ("/random/", "random/index.html"),
     ("/notes/", "notes/index.html"),
     ("/blog-archive.html", "blog-archive.html"),
     ("/resources.html", "resources.html"),

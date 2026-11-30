@@ -34,3 +34,5 @@ The sitemap contains public pages and published articles only (no templates, 404
 Publish new articles under `blog/posts/` with `section: blog` and place the primary category first in `tags` (for example `music`, `blog`). The Blog index and archive include every published article; related posts match secondary tags and prefer the same primary category, while More Posts lists recent articles across categories without duplicates. The historical ListenBrainz URL remains canonical to preserve inbound links and Webmentions. The old Music listing and archive redirect to the unified Blog equivalents.
 
 The Blog Archive automatically builds category filters from the first tag of each article, with ALL as the default. The legacy Music Archive forwards to `/blog-archive.html?category=music`. Subsequent tags remain available for search and related-post matching.
+
+The standalone Random section is retired. Write future miscellaneous posts in `blog/posts/` and use `random` as the first tag if you want a Random category to appear automatically. The historical `/random/` landing URL forwards to the Blog; it is not a separate published section.
