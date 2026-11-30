@@ -1477,6 +1477,19 @@ BLOG POST CONTAINER
   outline-offset: 3px;
 }
 
+/* Sonic blue original-thread buttons in dark mode only. */
+html[data-schmookey-theme="dark"] .original-thread-options .fediverse-thread-link {
+  background: var(--megadrive-blue, #3061e3);
+  border-color: #7195ff;
+  color: #ffffff;
+}
+
+html[data-schmookey-theme="dark"] .original-thread-options .fediverse-thread-link:hover,
+html[data-schmookey-theme="dark"] .original-thread-options .fediverse-thread-link:focus-visible {
+  background: #244ec3;
+  color: #ffffff;
+}
+
 
 /* =========================================
 RIGHT SIDEBAR WEBRING CARDS
