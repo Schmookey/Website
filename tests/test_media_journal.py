@@ -22,7 +22,7 @@ class MediaJournalTests(unittest.TestCase):
         doc = html.parse(str(ROOT / "media-journal.html"))
         links = doc.xpath('//nav[contains(@class,"media-journal-jumps")]/a')
         self.assertEqual([a.get("href") for a in links], ["#listening","#watching","#reading"])
-        for a, icon in zip(links, ("cassette","vhs","book")):
+        for a, icon in zip(links, ("cassette","dvd-disc","book")):
             self.assertEqual(a.get("id"), "media-tab-" + a.get("href")[1:])
             self.assertEqual(a.xpath("img/@src"), ["/assets/images/" + icon + ".svg"])
             self.assertEqual(a.xpath("img/@width"), ["24"])
