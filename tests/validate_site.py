@@ -108,8 +108,16 @@ def check_html() -> int:
                 if target and target not in FILES:
                     error(f"{page}: missing {target} referenced by {node.tag}[{attr}]")
         canonical = doc.xpath("//link[@rel='canonical']/@href")
+        legacy_redirects = {"music/index.html": "/blog/", "music-archive.html": "/blog-archive.html"}
+        target = legacy_redirects.get(page)
+        approved_redirect = (
+            target is not None and canonical == ["https://schmookey.xyz" + target]
+            and doc.xpath("//meta[@http-equiv='refresh']/@content") == ["0; url=" + target]
+            and doc.xpath("//meta[@name='robots']/@content") == ["noindex,follow"]
+            and doc.xpath("//main//a/@href") == [target]
+        )
         if canonical and internal_target(page, canonical[0]) != page:
-            if not (page == "index.html" and canonical[0] == "https://schmookey.xyz"):
+            if not approved_redirect and not (page == "index.html" and canonical[0] == "https://schmookey.xyz"):
                 error(f"{page}: canonical URL doesn't resolve to itself: {canonical[0]}")
     return count
 

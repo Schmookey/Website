@@ -9,10 +9,9 @@ SCOPE = "body .layout.site-panel-layout > main.center.panel.archive-main"
 
 
 class ArchiveHomeCentreTests(unittest.TestCase):
-    def test_both_archives_have_home_style_headers_and_existing_filters(self):
+    def test_unified_archive_has_home_style_header_and_all_posts_filter(self):
         for filename, section, heading in (
             ("blog-archive.html", "", "Blog Archive"),
-            ("music-archive.html", "music", "Music Archive"),
         ):
             with self.subTest(filename=filename):
                 doc = html.parse(str(ROOT / filename))
@@ -36,6 +35,16 @@ class ArchiveHomeCentreTests(unittest.TestCase):
                 self.assertEqual(len(doc.xpath("//aside[contains(@class,'site-panel-sidebar')]")), 1)
                 self.assertEqual(len(doc.xpath("//footer[@class='footer']")), 1)
                 self.assertEqual(len(doc.xpath("//nav[@class='menu']")), 1)
+
+    def test_legacy_music_listings_forward_to_blog(self):
+        for filename, target in (("music/index.html", "/blog/"),
+                                 ("music-archive.html", "/blog-archive.html")):
+            with self.subTest(filename=filename):
+                doc = html.parse(str(ROOT / filename))
+                self.assertEqual(doc.xpath("//meta[@http-equiv='refresh']/@content"), ["0; url=" + target])
+                self.assertEqual(doc.xpath("//link[@rel='canonical']/@href"), ["https://schmookey.xyz" + target])
+                self.assertEqual(doc.xpath("//meta[@name='robots']/@content"), ["noindex,follow"])
+                self.assertEqual(doc.xpath("//main//a/@href"), [target])
 
     def test_dedicated_styles_are_scoped_and_behave_like_home(self):
         css = (ROOT / "assets/css/archive-home-16bit.css").read_text(encoding="utf-8")
