@@ -4088,19 +4088,30 @@ body .layout.site-panel-layout > main.center.webrings-main .trophy-grid .rssring
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-body .layout.site-panel-layout > main.center.webrings-main .trophy-grid .linuxring-widget {
-  width: 100%;
-  min-width: 0;
-  text-align: center;
-}
-body .layout.site-panel-layout > main.center.webrings-main .trophy-grid .linuxring-widget #nixring {
-  max-width: 100%;
-  justify-content: center;
+body .layout.site-panel-layout > main.center.webrings-main .trophy-grid .swr-classic {
+  box-sizing: border-box;
+  display: flex;
   flex-wrap: wrap;
-}
-body .layout.site-panel-layout > main.center.webrings-main .trophy-grid .linuxring-widget #nixring img {
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   max-width: 100%;
-  height: auto;
+  min-width: 0;
+  padding: 6px 8px;
+  background: #fff7d6;
+  border: 1px solid #d4a72c;
+  color: #172554;
+  font: 700 13px/1.35 "Courier New", Courier, monospace;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+body .layout.site-panel-layout > main.center.webrings-main .trophy-grid .swr-classic a {
+  color: #1d4ed8;
+  text-underline-offset: 2px;
+}
+body .layout.site-panel-layout > main.center.webrings-main .trophy-grid .swr-classic .swr-brand {
+  color: #172554;
+  text-decoration: none;
 }
 body .layout.site-panel-layout > main.center.webrings-main .trophy-grid > .trophy.trophy-empty-slot {
   opacity: .4;

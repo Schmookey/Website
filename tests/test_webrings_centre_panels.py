@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCOPE = "body .layout.site-panel-layout > main.center.webrings-main"
 SECTION = "WEBRINGS CENTRE ONLY — APPROVED SINGLE PANEL / 16-BIT HEADER"
 RINGS = ["Dinhe", "Hotline", "CSS JOY Webring", "RETROWEB", "DotComBoom",
-         "IndieWebring", "Fediring", "CDRing", "Wii Ring", "BlogR Directory", "*nixRing", "RSS Webring", "1.44MB Webring", "SOGMA"]
+         "IndieWebring", "Fediring", "CDRing", "Wii Ring", "BlogR Directory", "Small Web Ring", "RSS Webring", "1.44MB Webring", "SOGMA"]
 
 
 class WebringsCentrePanelTests(unittest.TestCase):
@@ -65,20 +65,25 @@ class WebringsCentrePanelTests(unittest.TestCase):
         self.assertIn("max-width: 100%", image.get("style", ""))
         self.assertEqual(slots[11].get("class"), "trophy")
 
-    def test_linuxring_mint_widget_fills_the_next_sticker_slot(self):
+    def test_small_web_ring_replaces_nixring_in_same_slot(self):
         page = html.parse(str(ROOT / "webrings.html"))
-        grid = page.xpath('//main[contains(@class, "webrings-main")]//div[@class="trophy-grid"]')[0]
-        linuxring = grid.xpath("./div[@class='trophy'][div[@class='trophy-title'][contains(., '*nixRing')]]")
-        self.assertEqual(len(linuxring), 1)
-        script = linuxring[0].xpath(".//div[contains(@class, 'linuxring-widget')]/script")[0]
-        self.assertEqual(script.get("src"), "https://softmachine.dev/webring/linuxring/ring.js")
-        self.assertEqual(script.get("data-icon"), "mint")
-        self.assertIsNotNone(script.get("defer"))
-        fallback = linuxring[0].xpath(".//noscript/a")[0]
-        self.assertEqual(fallback.get("href"), "https://softmachine.dev/webring/linuxring/")
+        cards = page.xpath('//main[contains(@class, "webrings-main")]//div[@class="trophy-grid"]/div[@class="trophy"]')
+        card = cards[10]
+        self.assertEqual(card.xpath("./div[@class='trophy-title']/text()"), ["🏆 Small Web Ring"])
+        nav = card.xpath(".//nav[@class='swr-classic']")[0]
+        self.assertEqual(nav.get("aria-label"), "Small Web Ring Classic 3-Link widget")
+        self.assertEqual(nav.xpath("./a/@href"), [
+            "https://smallwebring.com/previous?site=schmookeysworld-6cc1cb18",
+            "https://smallwebring.com/",
+            "https://smallwebring.com/next?site=schmookeysworld-6cc1cb18",
+            "https://smallwebring.com/random?site=schmookeysworld-6cc1cb18",
+        ])
+        self.assertEqual(nav.xpath("./a/text()"), ["Previous", "Small Web Ring", "Next", "Random"])
+        self.assertFalse(card.xpath(".//script | .//iframe"))
+        self.assertFalse(page.xpath("//script[contains(@src, 'softmachine.dev/webring/linuxring')]"))
         css = (ROOT / "assets/css/style.css").read_text(encoding="utf-8")
-        self.assertIn(".linuxring-widget #nixring", css)
-        self.assertIn("flex-wrap: wrap;", css)
+        self.assertIn(SCOPE + " .trophy-grid .swr-classic", css)
+        self.assertNotIn(".linuxring-widget", css)
 
     def test_rss_web_ring_uses_own_site_url_and_fills_fourth_row(self):
         page = html.parse(str(ROOT / "webrings.html"))
@@ -147,7 +152,6 @@ class WebringsCentrePanelTests(unittest.TestCase):
             "https://dotcomboom.neocities.org/linux/ring.js",
             "https://cdring.neocities.org/cdring/onionring-variables.js",
             "https://cdring.neocities.org/cdring/onionring-widget.js",
-            "https://softmachine.dev/webring/linuxring/ring.js",
             "https://huroncelestial.neocities.org/onionring-variables.js",
             "https://huroncelestial.neocities.org/onionring-widget.js",
         ])
