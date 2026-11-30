@@ -6,8 +6,7 @@
 
   <xsl:template match="/">
     <xsl:variable name="urls" select="sm:urlset/sm:url"/>
-    <xsl:variable name="blog" select="$urls[starts-with(sm:loc, 'https://schmookey.xyz/blog/') or sm:loc = 'https://schmookey.xyz/blog-archive.html']"/>
-    <xsl:variable name="music" select="$urls[starts-with(sm:loc, 'https://schmookey.xyz/music/') or sm:loc = 'https://schmookey.xyz/music-archive.html']"/>
+    <xsl:variable name="blog" select="$urls[starts-with(sm:loc, 'https://schmookey.xyz/blog/') or sm:loc = 'https://schmookey.xyz/blog-archive.html' or starts-with(sm:loc, 'https://schmookey.xyz/music/posts/')]"/>
     <xsl:variable name="notes" select="$urls[starts-with(sm:loc, 'https://schmookey.xyz/notes/')]"/>
     <xsl:variable name="pages" select="$urls[not(starts-with(sm:loc, 'https://schmookey.xyz/blog/')) and not(sm:loc = 'https://schmookey.xyz/blog-archive.html') and not(starts-with(sm:loc, 'https://schmookey.xyz/music/')) and not(sm:loc = 'https://schmookey.xyz/music-archive.html') and not(starts-with(sm:loc, 'https://schmookey.xyz/notes/'))]"/>
     <html lang="en-GB">
@@ -73,7 +72,7 @@
             <div class="stripe"></div>
             <div class="intro">
               <h1>Sitemap</h1>
-              <p>Explore the public pages, blog posts, music articles and Notes on Schmookey.xyz.</p>
+              <p>Explore the public pages, blog posts and Notes on Schmookey.xyz.</p>
               <a class="site-link" href="https://schmookey.xyz/">Visit Website</a>
             </div>
           </header>
@@ -83,7 +82,6 @@
           <nav class="shortcut" aria-label="Sitemap sections">
             <a href="#site-pages">Site pages</a>
             <a href="#blog">Blog</a>
-            <a href="#music">Music</a>
             <a href="#notes">Notes</a>
           </nav>
           <main>
@@ -96,11 +94,6 @@
               <xsl:with-param name="heading" select="'Blog'"/>
               <xsl:with-param name="section-id" select="'blog'"/>
               <xsl:with-param name="items" select="$blog"/>
-            </xsl:call-template>
-            <xsl:call-template name="section">
-              <xsl:with-param name="heading" select="'Music'"/>
-              <xsl:with-param name="section-id" select="'music'"/>
-              <xsl:with-param name="items" select="$music"/>
             </xsl:call-template>
             <xsl:call-template name="section">
               <xsl:with-param name="heading" select="'Notes'"/>

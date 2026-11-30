@@ -96,7 +96,7 @@
     entry.append(link);
     const meta = document.createElement("span");
     meta.className = "site-search-category";
-    meta.textContent = item.section === "music" ? "Music" : "Blog";
+    meta.textContent = (Array.isArray(item.tags) && String(item.tags[0] || "").trim() || "blog").toUpperCase();
     entry.append(meta);
     if (!compact) {
       const excerptEl = document.createElement("p");

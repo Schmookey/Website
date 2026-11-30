@@ -51,8 +51,10 @@ class ContentPublishingTests(unittest.TestCase):
         for section, page in builder.INDEXES.items():
             parsed = html.fromstring(result[page])
             cards = parsed.xpath('//main[contains(@class,"h-feed")]/article[contains(@class,"post-card")]')
-            expected = [p for p, _ in records if p["section"] == section]
+            expected = [p for p, _ in records]
             self.assertEqual(len(cards), len(expected))
+            self.assertEqual([card.xpath(".//small[@class='post-category']/text()")[0] for card in cards],
+                             [builder.primary_category(p) for p in sorted(expected, key=lambda p: builder.timestamp(p["date"]), reverse=True)])
             for card in cards:
                 self.assertEqual(len(card.xpath('./a[@class="post-card-area-link"]')), 1)
                 links = card.xpath('.//a[contains(@class,"u-url")]/@href')
@@ -92,7 +94,9 @@ class ContentPublishingTests(unittest.TestCase):
         locs = [entry.text for entry in root.findall(f"{ns}url/{ns}loc")]
         self.assertIn("https://schmookey.xyz/blog/posts/november_update.html", locs)
         self.assertIn("https://schmookey.xyz/blog/", locs)
-        self.assertIn("https://schmookey.xyz/music/", locs)
+        self.assertNotIn("https://schmookey.xyz/music/", locs)
+        self.assertNotIn("https://schmookey.xyz/music-archive.html", locs)
+        self.assertIn("https://schmookey.xyz/music/posts/listenbrainz.html", locs)
         self.assertIn("https://schmookey.xyz/now.html", locs)
         self.assertIn("https://schmookey.xyz/privacy.html", locs)
         self.assertIn("https://schmookey.xyz/changelog.html", locs)
@@ -129,7 +133,7 @@ class ContentPublishingTests(unittest.TestCase):
         self.assertEqual(rendered.xpath('string(//title)'), "SITEMAP | SCHMOOKEY")
         self.assertEqual(rendered.xpath('string(//h1)'), "Sitemap")
         self.assertEqual(rendered.xpath('//section[@class="group"]/@id'),
-                         ["site-pages", "blog", "music", "notes"])
+                         ["site-pages", "blog", "notes"])
         original = LET.parse(str(ROOT / "sitemap.xml"))
         ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         urls = original.xpath('//sm:url/sm:loc/text()', namespaces=ns)
