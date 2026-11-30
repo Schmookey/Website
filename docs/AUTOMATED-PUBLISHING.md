@@ -36,3 +36,7 @@ Publish new articles under `blog/posts/` with `section: blog` and place the prim
 The Blog Archive automatically builds category filters from the first tag of each article, with ALL as the default. The legacy Music Archive forwards to `/blog-archive.html?category=music`. Subsequent tags remain available for search and related-post matching.
 
 The standalone Random section is retired. Write future miscellaneous posts in `blog/posts/` and use `random` as the first tag if you want a Random category to appear automatically. The historical `/random/` landing URL forwards to the Blog; it is not a separate published section.
+
+### Original social threads
+
+After manually syndicating an article, add its real Mastodon (`mastodon.social`) or Bluesky (`bsky.app`) post URL as an `a.u-syndication` link in the article. The shared script automatically displays the corresponding original-thread links in the Replies Terminal's Reply on Fediverse details. Existing visible links are preserved, and no link is generated for missing or placeholder URLs. This is a local display feature only; no social API calls or publishing actions are performed.
