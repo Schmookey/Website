@@ -4088,6 +4088,11 @@ body .layout.site-panel-layout > main.center.webrings-main .trophy-grid .rssring
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
+body .layout.site-panel-layout > main.center.webrings-main .trophy-grid small-webring {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+}
 body .layout.site-panel-layout > main.center.webrings-main .trophy-grid .swr-classic {
   box-sizing: border-box;
   display: flex;
