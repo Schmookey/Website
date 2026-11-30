@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class NotesSectionTests(unittest.TestCase):
-    def test_notes_between_random_and_now_on_every_page(self):
+    def test_notes_between_blog_and_now_on_every_page(self):
         pages = sorted(ROOT.rglob("*.html"))
         menu_pages = 0
         for page in pages:
@@ -22,10 +22,11 @@ class NotesSectionTests(unittest.TestCase):
                 menu_pages += 1
                 self.assertEqual(len(menus), 1)
                 links = menus[0].xpath("./a/@href")
-                self.assertIn("/random/", links)
+                self.assertNotIn("/random/", links)
+                self.assertIn("/blog/", links)
                 self.assertIn("/notes/", links)
                 self.assertIn("/now.html", links)
-                i = links.index("/random/")
+                i = links.index("/blog/")
                 self.assertEqual(links[i + 1:i + 3], ["/notes/", "/now.html"])
         self.assertGreaterEqual(menu_pages, 28)
 
@@ -51,6 +52,14 @@ class NotesSectionTests(unittest.TestCase):
     def test_sitemap_includes_notes(self):
         data = (ROOT / "sitemap.xml").read_text()
         self.assertIn("<loc>https://schmookey.xyz/notes/</loc>", data)
+        self.assertNotIn("<loc>https://schmookey.xyz/random/</loc>", data)
+
+    def test_legacy_random_url_forwards_to_blog(self):
+        doc = html.parse(str(ROOT / "random/index.html"))
+        self.assertEqual(doc.xpath("//meta[@http-equiv='refresh']/@content"), ["0; url=/blog/"])
+        self.assertEqual(doc.xpath("//link[@rel='canonical']/@href"), ["https://schmookey.xyz/blog/"])
+        self.assertEqual(doc.xpath("//main//a/@href"), ["/blog/"])
+        self.assertFalse(doc.xpath("//nav[contains(@class, 'menu')]"))
 
 
 if __name__ == "__main__":

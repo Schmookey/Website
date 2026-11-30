@@ -108,7 +108,8 @@ def check_html() -> int:
                 if target and target not in FILES:
                     error(f"{page}: missing {target} referenced by {node.tag}[{attr}]")
         canonical = doc.xpath("//link[@rel='canonical']/@href")
-        legacy_redirects = {"music/index.html": "/blog/", "music-archive.html": "/blog-archive.html"}
+        legacy_redirects = {"music/index.html": "/blog/", "music-archive.html": "/blog-archive.html",
+                            "random/index.html": "/blog/"}
         target = legacy_redirects.get(page)
         destination = target + "?category=music" if page == "music-archive.html" else target
         approved_redirect = (
