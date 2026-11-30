@@ -171,3 +171,14 @@ for (const [foreground,background] of [
   ["912020","dad7d2"]
 ]) assert.ok(contrast(foreground,background)>=4.5, foreground+" on "+background);
 console.log("PASS: NES secondary surfaces, red hover/focus accents and representative text contrast");
+
+
+/* Keep the Tails Easter egg confined to the article reload button in dark mode. */
+const reloadSelector = 'html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button';
+assert.ok(sharedStyle.includes(reloadSelector + " {\n  background: #f1af00;\n  border-color: #ffda66;\n  color: #080808;"));
+assert.ok(sharedStyle.includes(reloadSelector + ":hover,\n" + reloadSelector + ":focus-visible {\n  background: #ffca38;\n  color: #080808;"));
+assert.ok(sharedStyle.includes(reloadSelector + ":focus-visible {\n  outline: 3px solid #ffda66;"));
+assert.doesNotMatch(sharedStyle, /html\[data-schmookey-theme="light"\][^{]*#load-comments-btn/);
+assert.ok(contrast("080808", "f1af00") >= 4.5);
+assert.ok(contrast("080808", "ffca38") >= 4.5);
+console.log("PASS: dark-mode Tails reload button, focus indication and text contrast");
