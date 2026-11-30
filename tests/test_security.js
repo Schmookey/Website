@@ -118,9 +118,10 @@ function testOriginalSocialThreads() {
   assert.equal(ctx.originalSocialThread("https://bsky.app/profile/schmookey.xyz/post/3msvvtjve7k2m").platform, "Bluesky");
   ctx.initOriginalSocialThreads();
   assert.deepEqual(newer.links.map(a => a.href), [mastodon, bluesky]);
-  assert.deepEqual(newer.links.map(a => a.textContent), ["Open original thread on Mastodon", "Open original thread on Bluesky"]);
+  assert.deepEqual(newer.links.map(a => a.textContent), ["Reply on Mastodon", "Reply on Bluesky"]);
   assert.deepEqual(older.links.map(a => a.href), [mastodon, bluesky]);
   assert.equal(older.links[0], older.legacy[0], "existing node preserved");
+  assert.deepEqual(older.links.map(a => a.textContent), ["Reply on Mastodon", "Reply on Bluesky"]);
   assert.equal(older.links[0].rel, "syndication");
   assert.equal(older.details.children.length, 1, "empty old paragraph removed");
   assert.equal(newer.details.children.length, 1);
@@ -130,7 +131,9 @@ function testOriginalSocialThreads() {
   assert.equal(unsyndicated.links.length, 0);
   assert.equal(missingDetails.links.length, 0);
   assert.deepEqual(mastodonOnly.links.map(a => a.href), [mastodon]);
+  assert.equal(mastodonOnly.links[0].textContent, "Reply on Mastodon");
   assert.deepEqual(blueskyOnly.links.map(a => a.href), [bluesky]);
+  assert.equal(blueskyOnly.links[0].textContent, "Reply on Bluesky");
   assert.equal(manualOnly.links.length, 1);
   for (const a of newer.links) {
     assert.equal(a.className, "fediverse-thread-link comment-button");

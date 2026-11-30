@@ -596,7 +596,7 @@ function initOriginalSocialThreads() {
       // their href, microformat and rel attributes.
       const previous = link.parentElement;
       link.classList.add("fediverse-thread-link", "comment-button");
-      link.textContent = "Open original thread on " + platform;
+      link.textContent = "Reply on " + platform;
       row.appendChild(link);
       if (previous && previous !== row && previous.tagName === "P" &&
           previous.parentElement === details && !previous.childElementCount &&
