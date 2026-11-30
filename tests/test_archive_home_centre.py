@@ -11,7 +11,7 @@ SCOPE = "body .layout.site-panel-layout > main.center.panel.archive-main"
 class ArchiveHomeCentreTests(unittest.TestCase):
     def test_both_archives_have_home_style_headers_and_existing_filters(self):
         for filename, section, heading in (
-            ("blog-archive.html", "blog", "Blog Archive"),
+            ("blog-archive.html", "", "Blog Archive"),
             ("music-archive.html", "music", "Music Archive"),
         ):
             with self.subTest(filename=filename):

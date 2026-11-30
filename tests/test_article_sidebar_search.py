@@ -79,7 +79,7 @@ class MegaDriveSearchTests(unittest.TestCase):
                 self.assertEqual(len(sections), 5)
                 self.assertTrue(sections[0].xpath('.//input[@type="search"]'))
                 self.assertTrue(sections[1].xpath('.//li/a[contains(@href,"/posts/")]'))
-                self.assertTrue(sections[2].xpath('.//li/a[contains(@href,"/blog/posts/")]'))
+                self.assertTrue(sections[2].xpath('.//li/a[contains(@href,"/posts/")]'))
                 self.assertGreaterEqual(len(sections[3].xpath('.//div[contains(@class,"badge-grid")]/a')), 5)
                 self.assertEqual(len(sections[4].xpath('.//div[contains(@class,"badge-grid")]/a')), 6)
                 self.assertEqual(len(sections[0].xpath('.//section')), 0)
@@ -105,7 +105,8 @@ class MegaDriveSearchTests(unittest.TestCase):
         blog = next(p for p in posts if p["url"].endswith("this-week-23-29-march.html"))
         related, more = builder.article_recommendations(blog, posts)
         self.assertTrue(any(p["section"] == "music" for p, _ in related))
-        self.assertTrue(all(p["section"] == "blog" for p in more))
+        self.assertTrue(all(p["url"] != blog["url"] for p in more))
+        self.assertEqual(builder.primary_category({"tags": ["music", "blog"], "section": "blog"}), "MUSIC")
         self.assertTrue(all(p["url"] != blog["url"] for p, _ in related))
         self.assertFalse({p["url"] for p, _ in related} & {p["url"] for p in more})
 
@@ -140,8 +141,8 @@ class MegaDriveSearchTests(unittest.TestCase):
         # when they share a meaningful tag (e.g. streaming or listenbrainz).
         self.assertIn('const candidates = posts.filter(item => item.url !== current.url)', sidebar)
         self.assertIn('ranked.filter(pair => pair.common.length > 0)', sidebar)
-        self.assertIn('const blogPosts = candidates.filter(item => item.section === "blog")', sidebar)
-        self.assertIn('const recent = blogPosts.filter(item => !seen.has(item.url))', sidebar)
+        self.assertIn('const recentPosts = [...candidates].sort', sidebar)
+        self.assertIn('const recent = recentPosts.filter(item => !seen.has(item.url))', sidebar)
         self.assertIn('const seen = new Set(similar.map(item => item.url))', sidebar)
         import json
         metadata = json.loads((ROOT / "assets/data/posts.json").read_text(encoding="utf-8"))

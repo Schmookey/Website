@@ -23,9 +23,13 @@
     };
   }
 
+  function primaryCategory(post) {
+    return (post.tags[0]?.trim() || "blog").toUpperCase();
+  }
+
   function matchingTags(a, b) {
-    const tags = new Set(a.tags.filter(tag => !GENERIC_TAGS.has(tag)));
-    return b.tags.filter(tag => tags.has(tag));
+    const tags = new Set(a.tags.slice(1).filter(tag => !GENERIC_TAGS.has(tag)));
+    return [...new Set(b.tags.slice(1).filter(tag => tags.has(tag)))];
   }
 
   function moduleSection(className, heading, aria) {
@@ -63,32 +67,25 @@
       item,
       common: matchingTags(current, item),
       score: matchingTags(current, item).length * 12 +
-        (current.section === item.section ? 2 : 0)
+        (primaryCategory(current) === primaryCategory(item) ? 2 : 0)
     })).sort((a, b) => b.score - a.score || b.item.date - a.item.date);
 
-    // Music articles appear only when they genuinely share a topic.
+    // Prioritise shared subjects, then use the category and date as fallbacks.
     const similar = ranked.filter(pair => pair.common.length > 0)
       .slice(0, 3).map(pair => pair.item);
-    // Fill remaining slots with recent blog articles if few tags overlap.
-    const blogPosts = candidates.filter(item => item.section === "blog")
-      .sort((a, b) => b.date - a.date);
-    for (const item of blogPosts) {
+    const recentPosts = [...candidates].sort((a, b) => b.date - a.date);
+    for (const {item} of ranked) {
       if (similar.length >= 3) break;
       if (!similar.some(other => other.url === item.url)) similar.push(item);
     }
 
-    related.list.replaceChildren(...similar.map(item => {
-      const common = matchingTags(current, item);
-      const label = common.length ? common.slice(0, 2).join(" · ") :
-        item.section.toUpperCase();
-      return link(item, label);
-    }));
+    related.list.replaceChildren(...similar.map(item => link(item, primaryCategory(item))));
 
-    // More Posts remains a chronological list of blog articles only.
+    // More Posts includes recent articles from every category.
     const seen = new Set(similar.map(item => item.url));
-    const recent = blogPosts.filter(item => !seen.has(item.url))
+    const recent = recentPosts.filter(item => !seen.has(item.url))
       .slice(0, 4);
-    more.list.replaceChildren(...recent.map(item => link(item, "BLOG")));
+    more.list.replaceChildren(...recent.map(item => link(item, primaryCategory(item))));
     if (!similar.length) related.section.hidden = true;
     if (!recent.length) more.section.hidden = true;
   }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministically update RSS/Atom/JSON feeds and static blog/music cards.
+"""Deterministically update RSS/Atom/JSON feeds and static unified Blog cards.
 
 Author new posts and their metadata in assets/data/posts.json. Author Now,
 privacy and changelog announcements in assets/data/site-updates.json.
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://schmookey.xyz"
 ATOM_NS = "http://www.w3.org/2005/Atom"
 FEEDS = ("feed.json", "feed.xml", "atom.xml")
-INDEXES = {"blog": "blog/index.html", "music": "music/index.html"}
+INDEXES = {"blog": "blog/index.html"}
 POST_RE = re.compile(r"^/(blog|music)/posts/[A-Za-z0-9_-]+\.html$")
 UPDATE_URLS = {"/now.html", "/privacy.html", "/changelog.html"}
 FIRST_SENTENCE = re.compile(r"(?<=[.!?])(?:\s+|$)")
@@ -189,6 +189,12 @@ def build_feeds(root: Path, records, updates) -> dict[str, str]:
     return result
 
 
+def primary_category(post: dict) -> str:
+    """First tag determines the editorial category, independently of the permalink."""
+    tags = post.get("tags", [])
+    return str(tags[0]).strip().upper() if tags and str(tags[0]).strip() else "BLOG"
+
+
 def make_card(root: Path, post: dict, doc) -> str:
     url = post["url"]
     img, alt = image_data(doc, post, root)
@@ -206,6 +212,7 @@ def make_card(root: Path, post: dict, doc) -> str:
         '    <div class="post-content">\n'
         f'      <h2 class="p-name"><a href="{link}">{escape(title)}</a></h2>\n'
         f'      <time class="dt-published" datetime="{escape(post["date"], quote=True)}">{date_label}</time>\n'
+        f'      <small class="post-category">{escape(primary_category(post))}</small>\n'
         f'      <p class="p-summary">{escape(blurb)}</p>\n'
         f'      <a class="read-more" href="{link}">Read More</a>\n'
         '    </div>\n'
@@ -217,7 +224,7 @@ def make_card(root: Path, post: dict, doc) -> str:
 def build_cards(root: Path, records) -> dict[str, str]:
     output = {}
     for section, rel in INDEXES.items():
-        listing = [(p, doc) for p, doc in records if p["section"] == section]
+        listing = list(records)
         listing.sort(key=lambda item: timestamp(item[0]["date"]), reverse=True)
         content = (root / rel).read_text(encoding="utf-8")
         matches = list(FEED_MAIN.finditer(content))
@@ -241,11 +248,9 @@ SITEMAP_PAGES = (
     ("/listening.html", "listening.html"),
     ("/now-watching.html", "now-watching.html"),
     ("/blog/", "blog/index.html"),
-    ("/music/", "music/index.html"),
     ("/random/", "random/index.html"),
     ("/notes/", "notes/index.html"),
     ("/blog-archive.html", "blog-archive.html"),
-    ("/music-archive.html", "music-archive.html"),
     ("/resources.html", "resources.html"),
     ("/webrings.html", "webrings.html"),
     ("/changelog.html", "changelog.html"),
@@ -262,8 +267,7 @@ def build_sitemap(root: Path, records, updates) -> str:
     """
     modified = {}
     for section in INDEXES:
-        dates = [timestamp(post.get("updated") or post["date"]) for post, _ in records
-                 if post["section"] == section]
+        dates = [timestamp(post.get("updated") or post["date"]) for post, _ in records]
         if dates:
             modified[f"/{section}/"] = max(dates).date().isoformat()
     for update in updates:
@@ -368,29 +372,28 @@ GENERIC_RECOMMENDATION_TAGS = {"blog", "music", "update", "updates"}
 
 
 def article_recommendations(current: dict, posts: list[dict]) -> tuple[list, list]:
-    """Related may cross blog/music on real shared tags; More is recent blog."""
+    """Related prioritises subject tags then category; More includes all recent articles."""
     def tags(post: dict) -> set[str]:
-        return {str(tag).casefold() for tag in post.get("tags", [])} - GENERIC_RECOMMENDATION_TAGS
+        return {str(tag).casefold() for tag in post.get("tags", [])[1:]} - GENERIC_RECOMMENDATION_TAGS
 
     others = [post for post in posts if post["url"] != current["url"]]
     current_tags = tags(current)
     ranked = [(post, current_tags & tags(post)) for post in others]
     ranked.sort(key=lambda pair: (
         len(pair[1]),
-        pair[0]["section"] == current["section"],
+        primary_category(pair[0]) == primary_category(current),
         timestamp(pair[0]["date"]),
     ), reverse=True)
     related = [(post, common) for post, common in ranked if common][:3]
-    recent_blog = sorted((post for post in others if post["section"] == "blog"),
-                         key=lambda post: timestamp(post["date"]), reverse=True)
-    for post in recent_blog:
+    recent_posts = sorted(others, key=lambda post: timestamp(post["date"]), reverse=True)
+    for post, common in ranked:
         if len(related) >= 3:
             break
         if all(existing["url"] != post["url"] for existing, _ in related):
             related.append((post, set()))
 
     related_urls = {post["url"] for post, _ in related}
-    more = [post for post in recent_blog if post["url"] not in related_urls][:4]
+    more = [post for post in recent_posts if post["url"] not in related_urls][:4]
     return related, more
 
 
@@ -407,9 +410,9 @@ def build_article_sidebars(root: Path, records) -> dict[str, str]:
     for current in posts:
         related, more = article_recommendations(current, posts)
         related_html = "\n".join(item_html(post,
-            " · ".join(sorted(common)[:2]) if common else post["section"].upper())
+            primary_category(post))
             for post, common in related)
-        more_html = "\n".join(item_html(post, "BLOG") for post in more)
+        more_html = "\n".join(item_html(post, primary_category(post)) for post in more)
 
         relative = current["url"].lstrip("/")
         content = (root / relative).read_text(encoding="utf-8-sig")

@@ -28,3 +28,7 @@ python3 scripts/build_content.py --check
 On GitHub, `.github/workflows/content-sync.yml` runs on relevant `main` updates and commits generated content when needed. Existing site checks validate the generated output; the deployment workflow rebuilds it before staging. The normal `NEOCITIES_AUTO_DEPLOY_ENABLED` gate still applies. The Trakt history file remains excluded from generic uploads.
 
 The sitemap contains public pages and published articles only (no templates, 404 page, drafts, tests or source files). Article `lastmod` is the post publication date unless you set an optional timezone-aware `updated` field in `posts.json`. Site-update pages take their latest announcement date. Pages without reliable modification metadata omit `lastmod` rather than claiming an artificial update.
+
+### Unified Blog
+
+Publish new articles under `blog/posts/` with `section: blog` and place the primary category first in `tags` (for example `music`, `blog`). The Blog index and archive include every published article; related posts match secondary tags and prefer the same primary category, while More Posts lists recent articles across categories without duplicates. The historical ListenBrainz URL remains canonical to preserve inbound links and Webmentions. The old Music listing and archive redirect to the unified Blog equivalents.

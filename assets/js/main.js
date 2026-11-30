@@ -168,7 +168,7 @@ async function loadSiteData() {
     ]);
 
     const postUpdates = posts.map(post => ({
-      type: post.section || "post",
+      type: (Array.isArray(post.tags) && String(post.tags[0] || "").trim()) || "blog",
       title: post.title,
       url: post.url,
       date: post.date,
