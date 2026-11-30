@@ -1,7 +1,18 @@
 {
-  "generated_at": "2026-11-30T09:03:41+00:00",
+  "generated_at": "2026-11-30T11:42:03+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "Carnivàle",
+      "type": "TV Show",
+      "episode": "After the Ball Is Over",
+      "season": 1,
+      "episode_number": 2,
+      "year": 2003,
+      "link": "https://trakt.tv/shows/carnivale",
+      "cover": "https://image.tmdb.org/t/p/w200/5pKvfZ3qLuKJd8PQfKcPxN9jTO9.jpg",
+      "watched_at": "2026-11-29T22:00:00.000Z"
+    },
     {
       "title": "The Newsroom",
       "type": "TV Show",
@@ -320,17 +331,6 @@
       "link": "https://trakt.tv/shows/have-i-got-news-for-you",
       "cover": "https://image.tmdb.org/t/p/w200/gYrG6F8OXBa8C0Lfx10XaZsHKaw.jpg",
       "watched_at": "2026-11-07T12:50:00.000Z"
-    },
-    {
-      "title": "The Celebrity Traitors: Uncloaked",
-      "type": "TV Show",
-      "episode": "Finale",
-      "season": 2,
-      "episode_number": 10,
-      "year": 2025,
-      "link": "https://trakt.tv/shows/the-celebrity-traitors-uncloaked",
-      "cover": "https://image.tmdb.org/t/p/w200/8AOr0ufWDn2pMtgdcXpoUYnnik7.jpg",
-      "watched_at": "2026-10-31T00:08:00.000Z"
     }
   ]
 }
