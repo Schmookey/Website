@@ -560,34 +560,47 @@ function initOriginalSocialThreads() {
     const details = article.querySelector(".comments-panel .fediverse-details");
     if (!details) continue;
 
-    const existing = new Set();
+    const existing = new Map();
     for (const anchor of details.querySelectorAll("a[href]")) {
       if (anchor.closest("[hidden]")) continue;
       const thread = originalSocialThread(anchor.getAttribute("href"));
-      if (thread) existing.add(thread.platform);
+      if (thread && !existing.has(thread.platform)) existing.set(thread.platform, anchor);
     }
 
     const threads = new Map();
     for (const anchor of article.querySelectorAll("a.u-syndication[href]")) {
       const thread = originalSocialThread(anchor.getAttribute("href"));
-      if (thread && !threads.has(thread.platform)) {
-        threads.set(thread.platform, thread);
-      }
+      if (thread && !threads.has(thread.platform)) threads.set(thread.platform, thread);
+    }
+
+    if (!existing.size && !threads.size) continue;
+    let row = details.querySelector(".original-thread-options");
+    if (!row) {
+      row = document.createElement("div");
+      row.className = "comment-options original-thread-options";
+      details.appendChild(row);
     }
 
     for (const platform of ["Mastodon", "Bluesky"]) {
+      let link = existing.get(platform);
       const thread = threads.get(platform);
-      if (!thread || existing.has(platform)) continue;
-      const paragraph = document.createElement("p");
-      const link = document.createElement("a");
-      // This is a visible convenience link, not a second syndication declaration.
-      link.className = "fediverse-thread-link";
-      link.href = thread.href;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
+      if (!link && !thread) continue;
+      if (!link) {
+        link = document.createElement("a");
+        // A convenience link, not a second syndication declaration.
+        link.href = thread.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      // Move older manually authored links rather than copying them, preserving
+      // their href, microformat and rel attributes.
+      const previous = link.parentElement;
+      link.classList.add("fediverse-thread-link", "comment-button");
       link.textContent = "Open original thread on " + platform;
-      paragraph.appendChild(link);
-      details.appendChild(paragraph);
+      row.appendChild(link);
+      if (previous && previous !== row && previous.tagName === "P" &&
+          previous.parentElement === details && !previous.childElementCount &&
+          !previous.textContent.trim()) previous.remove();
     }
   }
 }

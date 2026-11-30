@@ -4424,3 +4424,29 @@ body .layout.site-panel-layout.site-panel-three-col > main.center.panel #site-up
     padding: 16px 14px;
   }
 }
+
+/* Original social threads use the same retro buttons as the Replies Terminal. */
+.fediverse-details .original-thread-options {
+  margin: 0.75rem 0 0;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+.fediverse-details .original-thread-options .fediverse-thread-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: 1 1 160px;
+  min-width: 0;
+  max-width: 240px;
+  width: auto;
+  padding: 0.75rem 0.5rem;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+}
+.fediverse-details .original-thread-options .fediverse-thread-link:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
