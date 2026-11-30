@@ -26,6 +26,8 @@ class ArchiveHomeCentreTests(unittest.TestCase):
                 self.assertIn("SCHMOOKEY.XYZ / 16-BIT",
                               header[0].xpath("./p[@class='archive-16bit-overline']/text()")[0])
                 self.assertEqual(main.xpath("./div[@id='archive-list']/@data-section"), [section])
+                self.assertEqual(main.xpath("./div[@id='archive-category-filters']/@role"), ["group"])
+                self.assertEqual(main.xpath("./p[@id='archive-category-status']/@role"), ["status"])
                 self.assertEqual(doc.xpath("//link[@rel='stylesheet'][@href='/assets/css/archive-home-16bit.css']/@href"),
                                  ["/assets/css/archive-home-16bit.css"])
                 self.assertEqual(doc.xpath("//script[@src='/assets/js/archive.js']/@src"),
@@ -41,10 +43,11 @@ class ArchiveHomeCentreTests(unittest.TestCase):
                                  ("music-archive.html", "/blog-archive.html")):
             with self.subTest(filename=filename):
                 doc = html.parse(str(ROOT / filename))
-                self.assertEqual(doc.xpath("//meta[@http-equiv='refresh']/@content"), ["0; url=" + target])
+                destination = target + "?category=music" if filename == "music-archive.html" else target
+                self.assertEqual(doc.xpath("//meta[@http-equiv='refresh']/@content"), ["0; url=" + destination])
                 self.assertEqual(doc.xpath("//link[@rel='canonical']/@href"), ["https://schmookey.xyz" + target])
                 self.assertEqual(doc.xpath("//meta[@name='robots']/@content"), ["noindex,follow"])
-                self.assertEqual(doc.xpath("//main//a/@href"), [target])
+                self.assertEqual(doc.xpath("//main//a/@href"), [destination])
 
     def test_dedicated_styles_are_scoped_and_behave_like_home(self):
         css = (ROOT / "assets/css/archive-home-16bit.css").read_text(encoding="utf-8")

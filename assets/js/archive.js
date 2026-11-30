@@ -1,11 +1,7 @@
  // ======================================================
  // SCHMOOKEY ARCHIVE SCRIPT
  // Handles archive pages using posts.json
- // Filters by data-section on #archive-list
- // Examples:
- //   <div id="archive-list" data-section="blog"></div>
- //   <div id="archive-list" data-section="music"></div>
- //   <div id="archive-list"></div>  // all posts
+ // First-tag category filters; the archive includes all published articles.
  // ======================================================
 
 function escapeHTML(str = "") {
@@ -88,7 +84,7 @@ function normaliseArchivePost(post) {
     url: safeUrl,
     date: parsedDate.toISOString(),
     readingTime: Number(post.readingTime || 1),
-    section: String(post.section || "").toLowerCase(),
+    category: (Array.isArray(post.tags) && typeof post.tags[0] === "string" && post.tags[0].trim().toLowerCase()) || "blog",
     tags: Array.isArray(post.tags) ? post.tags : [],
     // posts.json publishes a cardBlurb; retain older summary metadata as fallback.
     summary: post.cardBlurb || post.summary || ""
@@ -100,9 +96,10 @@ async function loadArchive() {
 
   if (!container) return;
 
-  const section = String(
-    container.dataset.section || ""
-  ).toLowerCase();
+  const filters = document.getElementById("archive-category-filters");
+  const status = document.getElementById("archive-category-status");
+  const address = new URL(window.location.href || window.location.origin);
+  const requested = (address.searchParams.get("category") || "").trim().toLowerCase();
 
   try {
     const res = await fetch("/assets/data/posts.json", {
@@ -119,23 +116,24 @@ async function loadArchive() {
       ? rawPosts.map(normaliseArchivePost).filter(Boolean)
       : [];
 
-    container.innerHTML = "";
+    posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+    const categories = [...new Set(posts.map(post => post.category))].sort((a, b) => a.localeCompare(b, "en-GB"));
+    const options = ["", ...categories];
+    let selected = categories.includes(requested) ? requested : "";
+    const buttons = [];
 
-    const filteredPosts = posts
-      .filter(post => {
-        if (!section) return true;
-        return post.section === section;
-      })
-      .sort(
-        (a, b) => new Date(b.date) - new Date(a.date)
-      );
-
-    if (!filteredPosts.length) {
-      container.innerHTML = "<p>No posts found.</p>";
-      return;
-    }
-
-    filteredPosts.forEach(post => {
+    function render() {
+      container.innerHTML = "";
+      const filteredPosts = posts.filter(post => !selected || post.category === selected);
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", String(button.dataset.category === selected));
+      }
+      if (status) status.textContent = `${filteredPosts.length} ${filteredPosts.length === 1 ? "article" : "articles"}`;
+      if (!filteredPosts.length) {
+        container.innerHTML = "<p>No posts found.</p>";
+        return;
+      }
+      filteredPosts.forEach(post => {
       const el = document.createElement("article");
       el.className = "archive-entry h-entry";
 
@@ -154,6 +152,8 @@ async function loadArchive() {
           ${escapeHTML(formattedDate)}
         </time>
 
+        <small class="archive-category">${escapeHTML(post.category.toUpperCase())}</small>
+
         <span class="reading-time">
           ⏱ ${escapeHTML(post.readingTime)} min read
         </span>
@@ -170,7 +170,30 @@ async function loadArchive() {
       `;
 
       container.appendChild(el);
-    });
+      });
+    }
+
+    if (filters) {
+      filters.innerHTML = "";
+      for (const category of options) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.category = category;
+        button.textContent = category ? category.toUpperCase() : "ALL";
+        button.setAttribute("aria-controls", "archive-list");
+        button.addEventListener("click", () => {
+          selected = category;
+          if (selected) address.searchParams.set("category", selected);
+          else address.searchParams.delete("category");
+          try { window.history.replaceState(null, "", address); } catch (_) { /* filtering still works */ }
+          render();
+        });
+        filters.appendChild(button);
+        buttons.push(button);
+      }
+      filters.hidden = false;
+    }
+    render();
 
   } catch (err) {
     console.warn("Archive failed:", err);

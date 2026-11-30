@@ -110,11 +110,12 @@ def check_html() -> int:
         canonical = doc.xpath("//link[@rel='canonical']/@href")
         legacy_redirects = {"music/index.html": "/blog/", "music-archive.html": "/blog-archive.html"}
         target = legacy_redirects.get(page)
+        destination = target + "?category=music" if page == "music-archive.html" else target
         approved_redirect = (
             target is not None and canonical == ["https://schmookey.xyz" + target]
-            and doc.xpath("//meta[@http-equiv='refresh']/@content") == ["0; url=" + target]
+            and doc.xpath("//meta[@http-equiv='refresh']/@content") == ["0; url=" + destination]
             and doc.xpath("//meta[@name='robots']/@content") == ["noindex,follow"]
-            and doc.xpath("//main//a/@href") == [target]
+            and doc.xpath("//main//a/@href") == [destination]
         )
         if canonical and internal_target(page, canonical[0]) != page:
             if not approved_redirect and not (page == "index.html" and canonical[0] == "https://schmookey.xyz"):

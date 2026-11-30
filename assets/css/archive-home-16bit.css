@@ -149,3 +149,42 @@ body .layout.site-panel-layout > main.center.panel.archive-main #archive-list > 
     transform: none;
   }
 }
+
+/* Automatic primary-category filters for the unified archive. */
+body .layout.site-panel-layout > main.center.panel.archive-main .archive-category-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+body .layout.site-panel-layout > main.center.panel.archive-main .archive-category-filters button {
+  flex: 0 1 auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 9px 14px;
+  border: 3px solid #1e40ff;
+  border-radius: 0;
+  background: #171717;
+  color: #fff;
+  font: 700 12px/1.4 "DejaVu Sans Mono", "Liberation Mono", monospace;
+  box-shadow: 3px 3px 0 #000;
+  cursor: pointer;
+}
+body .layout.site-panel-layout > main.center.panel.archive-main .archive-category-filters button[aria-pressed="true"] {
+  background: #c1121f;
+  border-color: #fff;
+}
+body .layout.site-panel-layout > main.center.panel.archive-main .archive-category-filters button:focus-visible {
+  outline: 3px solid #ff6974;
+  outline-offset: 3px;
+}
+body .layout.site-panel-layout > main.center.panel.archive-main .archive-category-status {
+  margin: 0 0 10px;
+  font-size: 12px;
+}
+body .layout.site-panel-layout > main.center.panel.archive-main #archive-list > .archive-entry .archive-category {
+  display: inline-block;
+  font: 700 12px/1.5 "DejaVu Sans Mono", "Liberation Mono", monospace;
+  margin-right: 12px;
+  color: #b9c8f2;
+}
