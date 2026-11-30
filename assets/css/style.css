@@ -4033,6 +4033,11 @@ body .layout.site-panel-layout > main.center.webrings-main .trophy-grid > .troph
   line-height: 1.5;
 }
 
+body .layout.site-panel-layout > main.center.webrings-main .trophy-grid .wii-ring-frame {
+  color-scheme: only light;
+  background: transparent;
+}
+
 body .layout.site-panel-layout > main.center.webrings-main .trophy-grid .blogr-directory-link {
   display: block;
   width: 100%;
