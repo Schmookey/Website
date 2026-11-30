@@ -1,6 +1,13 @@
 [
   {
     "type": "Changelog",
+    "title": "New font, Truncated media journal, New resource page",
+    "url": "/changelog.html",
+    "date": "2026-11-30T09:30:00+00:00",
+    "summary": "Accessible font, smaller media log, resources in one page."
+  },
+  {
+    "type": "Changelog",
     "title": "Web Banner, Profile, 16bit Icons",
     "url": "/changelog.html",
     "date": "2026-11-26T16:30:00+00:00",
