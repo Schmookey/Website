@@ -1490,6 +1490,25 @@ html[data-schmookey-theme="dark"] .original-thread-options .fediverse-thread-lin
   color: #ffffff;
 }
 
+/* Tails-inspired reload button: a small Mega Drive Easter egg. */
+html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button {
+  background: #f1af00;
+  border-color: #ffda66;
+  color: #080808;
+}
+
+html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button:hover,
+html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button:focus-visible {
+  background: #ffca38;
+  color: #080808;
+}
+
+html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button:focus-visible {
+  outline: 3px solid #ffda66;
+  outline-offset: 3px;
+}
+
+
 
 /* =========================================
 RIGHT SIDEBAR WEBRING CARDS
