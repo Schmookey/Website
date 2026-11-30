@@ -41,6 +41,78 @@ function testMainHelpers() {
   assert.equal(ctx.safeApprovedScriptUrl("https://cdring.neocities.org/cdring/onionring-widget.js?surprise=1"), "");
 }
 
+function testOriginalSocialThreads() {
+  const source = fs.readFileSync(path.join(root, "assets/js/main.js"), "utf8");
+  const code = source.slice(source.indexOf("function originalSocialThread("),
+    source.indexOf("function getWebmentionTarget("));
+  const mastodon = "https://mastodon.social/@schmookey/117695627152107862";
+  const bluesky = "https://bsky.app/profile/did:plc:3dzh2wizpbqloeul6yluktfa/post/3n3ffj2il3c2v";
+  function anchor(href, hidden = false) {
+    return { href, getAttribute: () => href, closest: () => hidden ? {} : null };
+  }
+  function article(metadata, existing = [], hasDetails = true) {
+    const links = existing.map(url => anchor(url));
+    const details = {
+      querySelectorAll: () => links,
+      appendChild(p) {
+        const a = p.children[0];
+        a.getAttribute = () => a.href;
+        a.closest = () => null;
+        links.push(a);
+      }
+    };
+    return {
+      links,
+      querySelector: () => hasDetails ? details : null,
+      querySelectorAll: () => metadata.map(url => anchor(url, true))
+    };
+  }
+  const newer = article([mastodon, bluesky, mastodon]);
+  const older = article([mastodon, bluesky], [mastodon]);
+  const unsyndicated = article(["MASTODON-STATUS-URL", "https://brid.gy/publish/mastodon"]);
+  const mastodonOnly = article([mastodon]);
+  const blueskyOnly = article([bluesky]);
+  const manualOnly = article([mastodon], [mastodon]);
+  const missingDetails = article([mastodon, bluesky], [], false);
+  const ctx = vm.createContext({
+    URL,
+    document: {
+      querySelectorAll: () => [newer, older, unsyndicated, mastodonOnly, blueskyOnly, manualOnly, missingDetails],
+      createElement: () => ({children: [], appendChild(child) { this.children.push(child); }})
+    }
+  });
+  vm.runInContext(code, ctx);
+  for (const value of [
+    "javascript:alert(1)", "http://mastodon.social/@schmookey/123",
+    "https://mastodon.social.evil.example/@schmookey/123",
+    "https://user:pass@mastodon.social/@schmookey/123",
+    "https://mastodon.social/@schmookey", "https://mastodon.social/@schmookey/123?x=1",
+    "https://bsky.app/profile/schmookey.xyz", "https://brid.gy/publish/bluesky",
+    "BLUESKY-POST-URL", "/blog/posts/post1.html"
+  ]) assert.equal(ctx.originalSocialThread(value), null, value);
+  assert.equal(ctx.originalSocialThread("https://bsky.app/profile/schmookey.xyz/post/3msvvtjve7k2m").platform, "Bluesky");
+  ctx.initOriginalSocialThreads();
+  assert.deepEqual(newer.links.map(a => a.href), [mastodon, bluesky]);
+  assert.deepEqual(newer.links.map(a => a.textContent), ["Open original thread on Mastodon", "Open original thread on Bluesky"]);
+  assert.deepEqual(older.links.map(a => a.href), [mastodon, bluesky]);
+  assert.equal(older.links[0].textContent, undefined, "existing link preserved");
+  assert.equal(unsyndicated.links.length, 0);
+  assert.equal(missingDetails.links.length, 0);
+  assert.deepEqual(mastodonOnly.links.map(a => a.href), [mastodon]);
+  assert.deepEqual(blueskyOnly.links.map(a => a.href), [bluesky]);
+  assert.equal(manualOnly.links.length, 1);
+  for (const a of newer.links) {
+    assert.equal(a.className, "fediverse-thread-link");
+    assert.equal(a.target, "_blank");
+    assert.equal(a.rel, "noopener noreferrer");
+  }
+  ctx.initOriginalSocialThreads();
+  assert.equal(newer.links.length, 2, "initialisation is idempotent");
+  assert.equal(older.links.length, 2);
+  assert.ok(source.includes("try { initOriginalSocialThreads(); }"));
+}
+
 testArchiveLinks();
 testMainHelpers();
+testOriginalSocialThreads();
 console.log("PASS: JavaScript URL and dynamic-script security tests");

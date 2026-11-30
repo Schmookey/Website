@@ -534,6 +534,64 @@ function initReadingCounter() {
    - load-comments-btn
 ===================================================== */
 
+// Original social threads are derived only from an article's own syndication
+// metadata. Never fetch social APIs or use sharing/Bridgy publish endpoints.
+function originalSocialThread(value) {
+  if (typeof value !== "string") return null;
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol !== "https:" || url.username || url.password ||
+        url.port || url.search || url.hash) return null;
+    if (url.hostname === "mastodon.social" &&
+        /^\/@[A-Za-z0-9_.-]+\/\d+\/?$/.test(url.pathname)) {
+      return { platform: "Mastodon", href: url.href };
+    }
+    if (url.hostname === "bsky.app" &&
+        /^\/profile\/[A-Za-z0-9.:%_-]+\/post\/[A-Za-z0-9_-]+\/?$/.test(url.pathname)) {
+      return { platform: "Bluesky", href: url.href };
+    }
+  } catch (_) { /* invalid or placeholder URL */ }
+  return null;
+}
+
+function initOriginalSocialThreads() {
+  const articles = document.querySelectorAll("article.post-container.h-entry");
+  for (const article of articles) {
+    const details = article.querySelector(".comments-panel .fediverse-details");
+    if (!details) continue;
+
+    const existing = new Set();
+    for (const anchor of details.querySelectorAll("a[href]")) {
+      if (anchor.closest("[hidden]")) continue;
+      const thread = originalSocialThread(anchor.getAttribute("href"));
+      if (thread) existing.add(thread.platform);
+    }
+
+    const threads = new Map();
+    for (const anchor of article.querySelectorAll("a.u-syndication[href]")) {
+      const thread = originalSocialThread(anchor.getAttribute("href"));
+      if (thread && !threads.has(thread.platform)) {
+        threads.set(thread.platform, thread);
+      }
+    }
+
+    for (const platform of ["Mastodon", "Bluesky"]) {
+      const thread = threads.get(platform);
+      if (!thread || existing.has(platform)) continue;
+      const paragraph = document.createElement("p");
+      const link = document.createElement("a");
+      // This is a visible convenience link, not a second syndication declaration.
+      link.className = "fediverse-thread-link";
+      link.href = thread.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Open original thread on " + platform;
+      paragraph.appendChild(link);
+      details.appendChild(paragraph);
+    }
+  }
+}
+
 function getWebmentionTarget() {
   const canonical = document.querySelector('link[rel="canonical"]')?.href;
   if (canonical) return canonical;
@@ -1169,6 +1227,9 @@ async function loadListeningJournal(username, limit = 100) {
 ===================================================== */
 
 function initPage() {
+  try { initOriginalSocialThreads(); }
+  catch (error) { console.warn("Original social thread initialisation error:", error); }
+
   // Start independent music widgets before unrelated page features.
   // An exception in another widget must not prevent ListenBrainz from loading.
   try { initListenBrainzWidget("jon_cass"); }
