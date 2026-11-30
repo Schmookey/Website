@@ -182,3 +182,14 @@ assert.doesNotMatch(sharedStyle, /html\[data-schmookey-theme="light"\][^{]*#load
 assert.ok(contrast("080808", "f1af00") >= 4.5);
 assert.ok(contrast("080808", "ffca38") >= 4.5);
 console.log("PASS: dark-mode Tails reload button, focus indication and text contrast");
+
+
+/* Luigi green is a light-mode-only exception to the red terminal buttons. */
+const luigiReload = 'html[data-schmookey-theme="light"] body .comments-panel #load-comments-btn.comment-button';
+assert.ok(lightRules.includes(luigiReload + " {\n  background: #029502 !important;\n  border-color: #005b00 !important;\n  color: #000000 !important;"));
+assert.ok(lightRules.includes(luigiReload + ":hover,\n" + luigiReload + ":focus-visible {\n  background: #16ad16 !important;\n  color: #000000 !important;"));
+assert.ok(lightRules.includes(luigiReload + ":focus-visible {\n  outline: 3px solid #005b00;"));
+assert.doesNotMatch(darkRules, /#029502/i);
+assert.ok(contrast("000000", "029502") >= 4.5);
+assert.ok(contrast("000000", "16ad16") >= 4.5);
+console.log("PASS: light-mode Luigi reload button, focus indication and text contrast");

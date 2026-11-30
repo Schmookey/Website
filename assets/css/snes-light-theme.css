@@ -306,6 +306,21 @@ html[data-schmookey-theme="light"] body .article-layout .site-search-widget .sit
   color: #fff !important;
   border-color: #fff !important;
 }
+/* Luigi-inspired reload button: the light-theme counterpart to Tails. */
+html[data-schmookey-theme="light"] body .comments-panel #load-comments-btn.comment-button {
+  background: #029502 !important;
+  border-color: #005b00 !important;
+  color: #000000 !important;
+}
+html[data-schmookey-theme="light"] body .comments-panel #load-comments-btn.comment-button:hover,
+html[data-schmookey-theme="light"] body .comments-panel #load-comments-btn.comment-button:focus-visible {
+  background: #16ad16 !important;
+  color: #000000 !important;
+}
+html[data-schmookey-theme="light"] body .comments-panel #load-comments-btn.comment-button:focus-visible {
+  outline: 3px solid #005b00;
+  outline-offset: 3px;
+}
 html[data-schmookey-theme="light"] body .fediverse-details,
 html[data-schmookey-theme="light"] body .fediverse-link-box {
   background: #f5dce0 !important;
