@@ -720,3 +720,16 @@ html[data-schmookey-theme="dark"] .image-carousel {
   --gallery-button:#171717; --gallery-shadow:#000; --gallery-inner:#2a2a2a;
   --gallery-well:#080808; --gallery-bevel:#414141; --gallery-highlight:#666;
 }
+
+/* Unified archive category controls: NES/SNES light palette. */
+html[data-schmookey-theme="light"] body .layout.site-panel-layout > main.center.panel.archive-main .archive-category-filters button {
+  background: #dedbd7;
+  color: #222;
+  border-color: #555;
+  box-shadow: 3px 3px 0 #777;
+}
+html[data-schmookey-theme="light"] body .layout.site-panel-layout > main.center.panel.archive-main .archive-category-filters button[aria-pressed="true"] {
+  background: #a91420;
+  color: #fff;
+  border-color: #333;
+}

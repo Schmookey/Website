@@ -6,8 +6,8 @@ from lxml import html
 
 ROOT = Path(__file__).resolve().parents[1]
 STANDARD = (
-    "index.html", "about.html", "blog/index.html", "music/index.html",
-    "random/index.html", "notes/index.html", "blog-archive.html", "music-archive.html",
+    "index.html", "about.html", "blog/index.html",
+    "random/index.html", "notes/index.html", "blog-archive.html",
     "webrings.html", "changelog.html", "privacy.html", "now.html",
     "listening.html", "now-watching.html", "search.html", "page-template.html",
 )
