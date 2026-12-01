@@ -1,7 +1,59 @@
 {
-  "generated_at": "2026-12-01T05:09:34+00:00",
+  "generated_at": "2026-12-01T19:34:56+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "The Sopranos",
+      "type": "TV Show",
+      "episode": "The Legend of Tennessee Moltisanti",
+      "season": 1,
+      "episode_number": 8,
+      "year": 1999,
+      "link": "https://trakt.tv/shows/the-sopranos",
+      "cover": "https://image.tmdb.org/t/p/w200/rTc7ZXdroqjkKivFPvCPX0Ru7uw.jpg",
+      "watched_at": "2026-12-01T20:00:00.000Z"
+    },
+    {
+      "title": "Day Pass",
+      "type": "TV Show",
+      "episode": "Scooters vs Public Transit",
+      "season": 2,
+      "episode_number": 3,
+      "year": 2026,
+      "link": "https://trakt.tv/shows/day-pass",
+      "cover": "https://image.tmdb.org/t/p/w200/7pYF5mxINVuJIyWsj1BZfCmaFzq.jpg",
+      "watched_at": "2026-12-01T18:22:00.000Z"
+    },
+    {
+      "title": "Family Guy The Peter Clause",
+      "type": "Movie",
+      "year": 2026,
+      "link": "https://trakt.tv/movies/family-guy-the-peter-clause-2026",
+      "cover": "https://image.tmdb.org/t/p/w200/rlpYUS3wS75R05z3Mf1J6h3RJR1.jpg",
+      "watched_at": "2026-12-01T15:11:00.000Z"
+    },
+    {
+      "title": "Stick to Football",
+      "type": "TV Show",
+      "episode": "Stick to Football Special: Ronaldo",
+      "season": 0,
+      "episode_number": 12,
+      "year": 2023,
+      "link": "https://trakt.tv/shows/stick-to-football",
+      "cover": "https://image.tmdb.org/t/p/w200/7xWEcSD3o4L8ifkvEm30XfwUo3s.jpg",
+      "watched_at": "2026-12-01T14:05:00.000Z"
+    },
+    {
+      "title": "Carnivàle",
+      "type": "TV Show",
+      "episode": "Tipton",
+      "season": 1,
+      "episode_number": 3,
+      "year": 2003,
+      "link": "https://trakt.tv/shows/carnivale",
+      "cover": "https://image.tmdb.org/t/p/w200/5pKvfZ3qLuKJd8PQfKcPxN9jTO9.jpg",
+      "watched_at": "2026-12-01T13:35:00.000Z"
+    },
     {
       "title": "Barry",
       "type": "TV Show",
@@ -276,61 +328,6 @@
       "link": "https://trakt.tv/shows/scrubs-2026",
       "cover": "https://image.tmdb.org/t/p/w200/l1EzNg0WMaoAu7oPa2oMXLizc4W.jpg",
       "watched_at": "2026-11-13T19:06:00.000Z"
-    },
-    {
-      "title": "LOL: Last One Laughing Halloween UK",
-      "type": "TV Show",
-      "episode": "The Locker Room of Doom",
-      "season": 1,
-      "episode_number": 4,
-      "year": 2026,
-      "link": "https://trakt.tv/shows/lol-last-one-laughing-halloween-uk",
-      "cover": "https://image.tmdb.org/t/p/w200/87WpCARyaNZrKMMgtQcmT6fHD6j.jpg",
-      "watched_at": "2026-11-12T22:19:00.000Z"
-    },
-    {
-      "title": "LOL: Last One Laughing Halloween UK",
-      "type": "TV Show",
-      "episode": "Tastes Like a Lava Lamp",
-      "season": 1,
-      "episode_number": 3,
-      "year": 2026,
-      "link": "https://trakt.tv/shows/lol-last-one-laughing-halloween-uk",
-      "cover": "https://image.tmdb.org/t/p/w200/87WpCARyaNZrKMMgtQcmT6fHD6j.jpg",
-      "watched_at": "2026-11-10T18:33:00.000Z"
-    },
-    {
-      "title": "LOL: Last One Laughing Halloween UK",
-      "type": "TV Show",
-      "episode": "I've Only Got Real Arms",
-      "season": 1,
-      "episode_number": 2,
-      "year": 2026,
-      "link": "https://trakt.tv/shows/lol-last-one-laughing-halloween-uk",
-      "cover": "https://image.tmdb.org/t/p/w200/87WpCARyaNZrKMMgtQcmT6fHD6j.jpg",
-      "watched_at": "2026-11-10T17:49:00.000Z"
-    },
-    {
-      "title": "LOL: Last One Laughing Halloween UK",
-      "type": "TV Show",
-      "episode": "A Tiny Mouse Scream",
-      "season": 1,
-      "episode_number": 1,
-      "year": 2026,
-      "link": "https://trakt.tv/shows/lol-last-one-laughing-halloween-uk",
-      "cover": "https://image.tmdb.org/t/p/w200/87WpCARyaNZrKMMgtQcmT6fHD6j.jpg",
-      "watched_at": "2026-11-10T17:13:00.000Z"
-    },
-    {
-      "title": "Ed Gamble's Unacceptable!",
-      "type": "TV Show",
-      "episode": "Episode 1",
-      "season": 2,
-      "episode_number": 1,
-      "year": 2026,
-      "link": "https://trakt.tv/shows/ed-gamble-s-unacceptable",
-      "cover": "https://image.tmdb.org/t/p/w200/tD59GofGAsMg9LNzfXqmBfakcTv.jpg",
-      "watched_at": "2026-11-09T18:17:00.000Z"
     }
   ]
 }
