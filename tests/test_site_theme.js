@@ -193,3 +193,15 @@ assert.doesNotMatch(darkRules, /#029502/i);
 assert.ok(contrast("000000", "029502") >= 4.5);
 assert.ok(contrast("000000", "16ad16") >= 4.5);
 console.log("PASS: light-mode Luigi reload button, focus indication and text contrast");
+
+/* Mascot share/reply colours are scoped to their respective theme and action. */
+assert.ok(lightRules.includes("html[data-schmookey-theme=\"light\"] body .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"] {\n  background: #f0ff15 !important;\n  border-color: #767d00 !important;\n  color: #000000 !important;\n}\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:hover,\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:focus-visible {\n  background: #dbe900 !important;\n  color: #000000 !important;\n}\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:focus-visible {\n  outline: 3px solid #555b00;\n  outline-offset: 3px;\n}\n"));
+assert.ok(contrast("000000", "f0ff15") >= 4.5);
+assert.ok(contrast("000000", "dbe900") >= 4.5);
+assert.ok(lightRules.includes("html[data-schmookey-theme=\"light\"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button {\n  background: #ee1c25 !important;\n  border-color: #921017 !important;\n  color: #000000 !important;\n}\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button:hover,\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button:focus-visible {\n  background: #ff454d !important;\n  color: #000000 !important;\n}\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button:focus-visible {\n  outline: 3px solid #921017;\n  outline-offset: 3px;\n}\n"));
+assert.ok(contrast("000000", "ee1c25") >= 4.5);
+assert.ok(contrast("000000", "ff454d") >= 4.5);
+assert.ok(sharedStyle.includes("html[data-schmookey-theme=\"dark\"] .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"] {\n  background: #ff1400;\n  border-color: #ff8c80;\n  color: #000000;\n}\nhtml[data-schmookey-theme=\"dark\"] .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:hover,\nhtml[data-schmookey-theme=\"dark\"] .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:focus-visible {\n  background: #ff4837;\n  color: #000000;\n}\nhtml[data-schmookey-theme=\"dark\"] .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:focus-visible {\n  outline: 3px solid #ff8c80;\n  outline-offset: 3px;\n}\n"));
+assert.ok(contrast("000000", "ff1400") >= 4.5);
+assert.ok(contrast("000000", "ff4837") >= 4.5);
+console.log('PASS: Wario, Mario and Knuckles terminal colours and text contrast');
