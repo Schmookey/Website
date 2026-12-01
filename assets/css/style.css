@@ -1490,6 +1490,22 @@ html[data-schmookey-theme="dark"] .original-thread-options .fediverse-thread-lin
   color: #ffffff;
 }
 
+/* Knuckles red for sharing in dark mode. */
+html[data-schmookey-theme="dark"] .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"] {
+  background: #ff1400;
+  border-color: #ff8c80;
+  color: #000000;
+}
+html[data-schmookey-theme="dark"] .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"]:hover,
+html[data-schmookey-theme="dark"] .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"]:focus-visible {
+  background: #ff4837;
+  color: #000000;
+}
+html[data-schmookey-theme="dark"] .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"]:focus-visible {
+  outline: 3px solid #ff8c80;
+  outline-offset: 3px;
+}
+
 /* Tails-inspired reload button: a small Mega Drive Easter egg. */
 html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button {
   background: #f1af00;

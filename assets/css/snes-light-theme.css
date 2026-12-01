@@ -306,6 +306,35 @@ html[data-schmookey-theme="light"] body .article-layout .site-search-widget .sit
   color: #fff !important;
   border-color: #fff !important;
 }
+/* Wario yellow for sharing; Mario red for original replies. */
+html[data-schmookey-theme="light"] body .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"] {
+  background: #f0ff15 !important;
+  border-color: #767d00 !important;
+  color: #000000 !important;
+}
+html[data-schmookey-theme="light"] body .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"]:hover,
+html[data-schmookey-theme="light"] body .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"]:focus-visible {
+  background: #dbe900 !important;
+  color: #000000 !important;
+}
+html[data-schmookey-theme="light"] body .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"]:focus-visible {
+  outline: 3px solid #555b00;
+  outline-offset: 3px;
+}
+html[data-schmookey-theme="light"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button {
+  background: #ee1c25 !important;
+  border-color: #921017 !important;
+  color: #000000 !important;
+}
+html[data-schmookey-theme="light"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button:hover,
+html[data-schmookey-theme="light"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button:focus-visible {
+  background: #ff454d !important;
+  color: #000000 !important;
+}
+html[data-schmookey-theme="light"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button:focus-visible {
+  outline: 3px solid #921017;
+  outline-offset: 3px;
+}
 /* Luigi-inspired reload button: the light-theme counterpart to Tails. */
 html[data-schmookey-theme="light"] body .comments-panel #load-comments-btn.comment-button {
   background: #029502 !important;
