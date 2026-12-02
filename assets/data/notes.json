@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-11-26-171405-45865941776",
+    "date": "2026-11-26T17:14:05Z",
+    "content": "Just got my new favourite T-shirt. Shadow the Hedgehog! I'm such a Sonic Stan though :D",
+    "tags": [
+      "notes",
+      "indieweb",
+      "microblog",
+      "shadow",
+      "sega",
+      "videogames"
+    ],
+    "syndicate": "both",
+    "image": "/assets/images/20261126_165510.jpg",
+    "image_alt": "a picture of me wearing my new Shadow the Hedgehog T-shirt"
+  },
+  {
     "id": "2026-11-25-181503-45673165101",
     "date": "2026-11-25T18:15:03Z",
     "content": "Early Christmas present to myself. 8bitDo mechanical keyboard and mouse. Been a dream to use so far and loving the click clack clunk of it!",
@@ -104,19 +120,19 @@
     "image_alt": "My cross breed Malador dog Kai"
   },
   {
-    "id": "2026-11-26-171405-45865941776",
-    "date": "2026-11-26T17:14:05Z",
-    "content": "Just got my new favourite T-shirt. Shadow the Hedgehog! I'm such a Sonic Stan though :D",
+    "id": "2026-12-02-152610-46914489810",
+    "date": "2026-12-02T15:26:10Z",
+    "content": "Was on my way to get my head sharpened when I saw our local Christmas tree. The lighting ceremony is tomorrow!",
     "tags": [
       "notes",
       "indieweb",
       "microblog",
-      "shadow",
-      "sega",
-      "videogames"
+      "christmas",
+      "tree",
+      "festivities"
     ],
     "syndicate": "both",
-    "image": "/assets/images/20261126_165510.jpg",
-    "image_alt": "a picture of me wearing my new Shadow the Hedgehog T-shirt"
+    "image": "/assets/images/christmas_tree.jpg",
+    "image_alt": "A Picture of a Christmas tree in a town square"
   }
 ]
