@@ -15,7 +15,7 @@ const posts = [
    section:"blog",cardBlurb:"Should never render."}
 ];
 
-async function render(category) {
+async function render(category, records = posts) {
   const container = {
     cards:[],
     set innerHTML(value) { this.cards = []; this.html = value; },
@@ -24,7 +24,7 @@ async function render(category) {
   const filters = {buttons:[], hidden:true, innerHTML:"", appendChild(b){this.buttons.push(b);}};
   const status = {textContent:""};
   const context = vm.createContext({
-    window:{location:{origin:"https://schmookey.xyz",href:"https://schmookey.xyz/blog-archive.html?category="+category},history:{replaceState(){}}},
+    window:{location:{origin:"https://schmookey.xyz",href:"https://schmookey.xyz/blog-archive.html?category="+encodeURIComponent(category)},history:{replaceState(){}}},
     URL, Date, console,
     document:{
       getElementById(id){ return ({"archive-list":container,"archive-category-filters":filters,"archive-category-status":status})[id] || null; },
@@ -35,7 +35,7 @@ async function render(category) {
       },
       addEventListener(){}
     },
-    fetch:async()=>({ok:true,json:async()=>posts})
+    fetch:async()=>({ok:true,json:async()=>records})
   });
   vm.runInContext(source,context);
   await context.loadArchive();
@@ -72,5 +72,26 @@ async function render(category) {
   assert.match(music[0].innerHTML,/class="u-url" href="\/music\/posts\/listenbrainz.html"/);
   assert.match(music[0].innerHTML,/Favourite track\./);
   assert.doesNotMatch(blog[0].innerHTML,/Should never render/);
+  // Test the real published categories in addition to synthetic future categories.
+  const published = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../assets/data/posts.json"), "utf8"));
+  const liveArchive = await render("", published);
+  const labels = liveArchive.filters.buttons.map(b => b.textContent);
+  for (const label of ["ALL", "BLOG", "MUSIC", "PODCASTS", "TECHNOLOGY", "TV/FILM"]) {
+    assert.ok(labels.includes(label), "Missing category filter: " + label);
+  }
+  assert.equal(liveArchive.cards.length, published.length);
+  for (const [category, urls] of [
+    ["technology", ["/blog/posts/30_well_spent.html", "/blog/posts/coding_vibes.html"]],
+    ["tv/film", ["/blog/posts/physical-media.html", "/blog/posts/snluk.html"]],
+    ["podcasts", ["/blog/posts/podcast-blah-blah.html"]]
+  ]) {
+    const filtered = await render(category, published);
+    assert.equal(filtered.status.textContent, filtered.cards.length + (filtered.cards.length === 1 ? " article" : " articles"));
+    assert.ok(filtered.filters.buttons.find(b => b.dataset.category === category).attrs["aria-pressed"] === "true");
+    assert.equal(filtered.cards.length, published.filter(p => p.tags[0].toLowerCase() === category).length);
+    for (const url of urls) assert.ok(filtered.cards.some(card => card.innerHTML.includes('href="' + url + '"')), url);
+    liveArchive.filters.buttons.find(b => b.dataset.category === category).click();
+    assert.equal(liveArchive.container.cards.length, filtered.cards.length);
+  }
   console.log("PASS: archive filtering, safe links, blurbs, metadata and escaping");
 })().catch(e=>{console.error(e);process.exitCode=1;});
