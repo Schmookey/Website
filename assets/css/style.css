@@ -1477,53 +1477,31 @@ BLOG POST CONTAINER
   outline-offset: 3px;
 }
 
-/* Sonic blue original-thread buttons in dark mode only. */
-html[data-schmookey-theme="dark"] .original-thread-options .fediverse-thread-link {
-  background: var(--megadrive-blue, #3061e3);
+/* Sonic blue for all four Replies Terminal actions in dark mode. */
+html[data-schmookey-theme="dark"] .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"],
+html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button,
+html[data-schmookey-theme="dark"] .comments-panel .original-thread-options .fediverse-thread-link.comment-button {
+  background: #3061e3;
   border-color: #7195ff;
   color: #ffffff;
 }
 
-html[data-schmookey-theme="dark"] .original-thread-options .fediverse-thread-link:hover,
-html[data-schmookey-theme="dark"] .original-thread-options .fediverse-thread-link:focus-visible {
+html[data-schmookey-theme="dark"] .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"]:hover,
+html[data-schmookey-theme="dark"] .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"]:focus-visible,
+html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button:hover,
+html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button:focus-visible,
+html[data-schmookey-theme="dark"] .comments-panel .original-thread-options .fediverse-thread-link.comment-button:hover,
+html[data-schmookey-theme="dark"] .comments-panel .original-thread-options .fediverse-thread-link.comment-button:focus-visible {
   background: #244ec3;
   color: #ffffff;
 }
 
-/* Knuckles red for sharing in dark mode. */
-html[data-schmookey-theme="dark"] .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"] {
-  background: #ff1400;
-  border-color: #ff8c80;
-  color: #000000;
-}
-html[data-schmookey-theme="dark"] .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"]:hover,
-html[data-schmookey-theme="dark"] .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"]:focus-visible {
-  background: #ff4837;
-  color: #000000;
-}
-html[data-schmookey-theme="dark"] .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"]:focus-visible {
-  outline: 3px solid #ff8c80;
+html[data-schmookey-theme="dark"] .comments-panel .comment-options > a.comment-button[href^="https://share.joinmastodon.org/"]:focus-visible,
+html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button:focus-visible,
+html[data-schmookey-theme="dark"] .comments-panel .original-thread-options .fediverse-thread-link.comment-button:focus-visible {
+  outline: 3px solid #7195ff;
   outline-offset: 3px;
 }
-
-/* Tails-inspired reload button: a small Mega Drive Easter egg. */
-html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button {
-  background: #f1af00;
-  border-color: #ffda66;
-  color: #080808;
-}
-
-html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button:hover,
-html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button:focus-visible {
-  background: #ffca38;
-  color: #080808;
-}
-
-html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button:focus-visible {
-  outline: 3px solid #ffda66;
-  outline-offset: 3px;
-}
-
 
 
 /* =========================================
