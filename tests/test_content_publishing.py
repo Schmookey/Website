@@ -44,6 +44,19 @@ class ContentPublishingTests(unittest.TestCase):
         self.assertIn("My exploration of music", rendered)
         self.assertIn('src="/assets/images/listenbrainz_logo.png"', rendered)
 
+    def test_reclassified_articles_have_matching_primary_tags(self):
+        posts = builder.load(ROOT, "assets/data/posts.json")
+        expected = {"/blog/posts/30_well_spent.html":"technology","/blog/posts/coding_vibes.html":"technology","/blog/posts/physical-media.html":"tv/film","/blog/posts/snluk.html":"tv/film","/blog/posts/podcast-blah-blah.html":"podcasts"}
+        for url, category in expected.items():
+            post = next(p for p in posts if p["url"] == url)
+            self.assertEqual(post["tags"][0].lower(), category)
+            self.assertEqual(builder.primary_category(post), category.upper())
+            self.assertEqual(post["section"], "blog")
+            doc = builder.get_post(ROOT, post)
+            tags = doc.xpath('//ul[contains(concat(" ",normalize-space(@class)," ")," post-tags ")]//span[contains(concat(" ",normalize-space(@class)," ")," p-category ")]/text()')
+            self.assertEqual(tags[0].strip().lower(), category)
+            self.assertEqual(sum(tag.strip().lower() == category for tag in tags), 1)
+
     def test_generated_indexes_remain_semantic_and_complete(self):
         records, updates = builder.content_items(ROOT)
         self.assertGreaterEqual(len(records), 10)
