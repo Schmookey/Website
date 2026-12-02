@@ -1,5 +1,7 @@
-/* Blog and Music: standalone chunky page buttons on the existing centre panel. */
-.h-feed > .post-card[hidden] { display:none !important; }
+/* Blog, homepage and Changelog: standalone chunky page buttons on the existing centre panel. */
+.h-feed > .post-card[hidden],
+#site-updates > .activity-card[hidden],
+main.changelog-main > .changelog-card[hidden] { display:none !important; }
 .post-pagination {
   --pg-ink:#fff;
   --pg-muted:#c8c8c8; --pg-border:#1e40ff; --pg-accent:#c1121f;
@@ -59,5 +61,7 @@ html[data-schmookey-theme="light"] .post-pagination .pagination-button:focus-vis
 }
 @media print {
   .h-feed > .post-card[hidden] {display:grid !important;}
+  #site-updates > .activity-card[hidden],
+  main.changelog-main > .changelog-card[hidden] {display:block !important;}
   .post-pagination {display:none !important;}
 }

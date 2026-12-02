@@ -7,9 +7,9 @@ const source = fs.readFileSync(path.join(__dirname, "../assets/js/post-paginatio
 class Node {
   constructor(tag) { this.tag=tag; this.children=[]; this.attrs={}; this.events={}; this.className=""; this.hidden=false; }
   append(...nodes) { this.children.push(...nodes); }
-  matches(selector) { return selector==="article.post-card" && this.tag==="article" && this.className==="post-card"; }
+  matches(selector) { const [tag, cls] = selector.split("."); return this.tag === tag && this.className.split(" ").includes(cls); }
   querySelector(selector) {
-    if(selector==="h2 a") return this.title || null;
+    if(["h2 a","h3 a",".changelog-card-title"].includes(selector)) return this.title || null;
     return this.children.find(n=>selector==="."+n.className) || null;
   }
   setAttribute(k,v) { this.attrs[k]=String(v); }
@@ -18,14 +18,16 @@ class Node {
   focus() { this.focused=true; }
   scrollIntoView() { this.scrolled=true; }
 }
-function feed(n) {
+function feed(n, tag="article", cls="post-card") {
   const main=new Node("main");
-  const cards=Array.from({length:n},()=>{const card=new Node("article");card.className="post-card";card.title=new Node("a");main.append(card);return card;});
+  const cards=Array.from({length:n},()=>{const card=new Node(tag);card.className=cls;card.title=new Node("a");main.append(card);return card;});
   return {main,cards};
 }
 const blog=feed(11), music=feed(1), three=feed(3), empty=feed(0), four=feed(4);
-const document={querySelectorAll:()=>[blog.main,music.main,three.main,empty.main,four.main],createElement:tag=>new Node(tag)};
-vm.runInNewContext(source,{document});
+const home=feed(12,"article","activity-card blog"), changelog=feed(15,"div","changelog-card"), smallLog=feed(5,"div","changelog-card");
+const window={};
+const document={querySelectorAll:selector=>selector==="main.h-feed"?[blog.main,music.main,three.main,empty.main,four.main]:selector==="main.changelog-main"?[changelog.main,smallLog.main]:[],createElement:tag=>new Node(tag)};
+vm.runInNewContext(source,{document,window});
 const visible=f=>f.cards.map((card,i)=>!card.hidden?i+1:0).filter(Boolean);
 const nav=blog.main.querySelector(".post-pagination");
 const [controls,status]=nav.children;
@@ -64,7 +66,7 @@ assert.deepEqual(visible(four),[1,2,3]);
 four.main.querySelector(".post-pagination").children[0].children[2].events.click();
 assert.deepEqual(visible(four),[4]);
 assert.deepEqual(visible(blog),[1,2,3]);
-vm.runInNewContext(source,{document});
+vm.runInNewContext(source,{document,window});
 assert.equal(blog.main.children.length,12);
 const css = fs.readFileSync(path.join(__dirname, "../assets/css/post-pagination.css"), "utf8");
 const containerRule = css.match(/\.post-pagination\s*\{([^}]+)\}/)[1];
@@ -73,3 +75,36 @@ assert.match(containerRule,/border:\s*0\s*;/);
 assert.match(containerRule,/box-shadow:\s*none/);
 assert.doesNotMatch(css,/\.pagination-header|\.pagination-counter/);
 console.log("PASS: frameless pagination, three-card pages, end boundaries, numbered tabs, focus, small feeds, independent lists and idempotence");
+
+// Home cards arrive after the initial script, whereas Changelog is static.
+assert.equal(home.main.querySelector(".post-pagination"),null);
+window.SCHMOOKEY_paginateUpdates(home.main);
+const homeNav=home.main.querySelector(".post-pagination");
+const [homeControls,homeStatus]=homeNav.children;
+assert.equal(homeNav.attrs["aria-label"],"Latest updates pagination");
+assert.deepEqual(visible(home),[1,2,3,4,5]);
+assert.equal(homeStatus.textContent,"Showing updates 1–5 of 12");
+homeControls.children.at(-1).events.click();
+assert.deepEqual(visible(home),[6,7,8,9,10]);
+homeControls.children.at(-1).events.click();
+assert.deepEqual(visible(home),[11,12]);
+assert.equal(homeStatus.textContent,"Showing updates 11–12 of 12");
+assert.equal(homeControls.children.at(-1).disabled,true);
+assert.equal(home.cards[10].title.focused,true);
+window.SCHMOOKEY_paginateUpdates(home.main);
+assert.equal(home.main.children.length,13);
+const logNav=changelog.main.querySelector(".post-pagination");
+assert.equal(logNav.attrs["aria-label"],"Changelog pagination");
+assert.deepEqual(visible(changelog),[1,2,3,4,5]);
+logNav.children[0].children.at(-1).events.click();
+assert.deepEqual(visible(changelog),[6,7,8,9,10]);
+assert.equal(changelog.cards[5].title.attrs.tabindex,"-1");
+assert.equal(changelog.cards[5].title.focused,true);
+logNav.children[0].children.at(-1).events.click();
+assert.deepEqual(visible(changelog),[11,12,13,14,15]);
+assert.equal(logNav.children[1].textContent,"Showing versions 11–15 of 15");
+assert.equal(smallLog.main.querySelector(".post-pagination"),null);
+assert.deepEqual(visible(blog),[1,2,3]);
+assert.match(css,/#site-updates > \.activity-card\[hidden\]/);
+assert.match(css,/main\.changelog-main > \.changelog-card\[hidden\]/);
+console.log("PASS: five-card async homepage and static changelog pagination, focus, boundaries, and unchanged Blog pages");

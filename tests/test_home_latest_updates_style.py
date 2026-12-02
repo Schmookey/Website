@@ -73,11 +73,17 @@ class HomeLatestUpdatesStyleTests(unittest.TestCase):
                          r'\s*\{[^}]*content:\s*"";[^}]*position:\s*absolute;[^}]*inset:\s*0;')
         self.assertIn(SCOPE + " h3 a:focus-visible::after", scoped)
 
-    def test_existing_data_rendering_is_untouched(self):
+    def test_home_updates_paginate_all_records_after_loading(self):
         js = (ROOT / "assets/js/main.js").read_text(encoding="utf-8")
         self.assertIn('"site-updates"', js)
         self.assertIn('class="activity-card ${escapeHTML(item.type)}"', js)
-        self.assertIn("sortByNewest(updates).slice(0, 10)", js)
+        self.assertIn('const isHomeFeed = container.id === "site-updates"', js)
+        self.assertIn("const sorted = isHomeFeed ? ordered : ordered.slice(0, 10)", js)
+        self.assertIn("window.SCHMOOKEY_paginateUpdates?.(container)", js)
+        page = html.parse(str(ROOT / "index.html"))
+        self.assertEqual(page.xpath("//link[@href='/assets/css/post-pagination.css']/@href"), ["/assets/css/post-pagination.css"])
+        scripts = page.xpath("//script/@src")
+        self.assertLess(scripts.index("/assets/js/post-pagination.js"), scripts.index("/assets/js/main.js"))
 
 
 if __name__ == "__main__":
