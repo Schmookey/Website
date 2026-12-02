@@ -11,6 +11,13 @@
   },
   "items": [
     {
+      "id": "urn:schmookey:update:improved-blog-archive-more-pagination-reply-on-buttons-in-comments-terminal:2026-12-02T09:30:00+00:00",
+      "url": "https://schmookey.xyz/changelog.html",
+      "title": "Improved blog archive, More pagination, 'Reply on' buttons in comments terminal",
+      "content_text": "Improved Archive, Pagination, Reply button in comments.",
+      "date_published": "2026-12-02T09:30:00Z"
+    },
+    {
       "id": "urn:schmookey:update:new-font-truncated-media-journal-new-resource-page:2026-11-30T09:30:00+00:00",
       "url": "https://schmookey.xyz/changelog.html",
       "title": "New font, Truncated media journal, New resource page",

@@ -3,11 +3,19 @@
   <ns0:title>Schmookey's World</ns0:title>
   <ns0:link href="https://schmookey.xyz/" rel="alternate" />
   <ns0:link href="https://schmookey.xyz/atom.xml" rel="self" />
-  <ns0:updated>2026-11-30T09:30:00Z</ns0:updated>
+  <ns0:updated>2026-12-02T09:30:00Z</ns0:updated>
   <ns0:id>https://schmookey.xyz/</ns0:id>
   <ns0:author>
     <ns0:name>Schmookey</ns0:name>
   </ns0:author>
+  <ns0:entry>
+    <ns0:title>Improved blog archive, More pagination, 'Reply on' buttons in comments terminal</ns0:title>
+    <ns0:link href="https://schmookey.xyz/changelog.html" rel="alternate" />
+    <ns0:id>urn:schmookey:update:improved-blog-archive-more-pagination-reply-on-buttons-in-comments-terminal:2026-12-02T09:30:00+00:00</ns0:id>
+    <ns0:updated>2026-12-02T09:30:00Z</ns0:updated>
+    <ns0:published>2026-12-02T09:30:00Z</ns0:published>
+    <ns0:summary>Improved Archive, Pagination, Reply button in comments.</ns0:summary>
+  </ns0:entry>
   <ns0:entry>
     <ns0:title>New font, Truncated media journal, New resource page</ns0:title>
     <ns0:link href="https://schmookey.xyz/changelog.html" rel="alternate" />
