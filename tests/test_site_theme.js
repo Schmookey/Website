@@ -173,35 +173,14 @@ for (const [foreground,background] of [
 console.log("PASS: NES secondary surfaces, red hover/focus accents and representative text contrast");
 
 
-/* Keep the Tails Easter egg confined to the article reload button in dark mode. */
-const reloadSelector = 'html[data-schmookey-theme="dark"] .comments-panel #load-comments-btn.comment-button';
-assert.ok(sharedStyle.includes(reloadSelector + " {\n  background: #f1af00;\n  border-color: #ffda66;\n  color: #080808;"));
-assert.ok(sharedStyle.includes(reloadSelector + ":hover,\n" + reloadSelector + ":focus-visible {\n  background: #ffca38;\n  color: #080808;"));
-assert.ok(sharedStyle.includes(reloadSelector + ":focus-visible {\n  outline: 3px solid #ffda66;"));
-assert.doesNotMatch(sharedStyle, /html\[data-schmookey-theme="light"\][^{]*#load-comments-btn/);
-assert.ok(contrast("080808", "f1af00") >= 4.5);
-assert.ok(contrast("080808", "ffca38") >= 4.5);
-console.log("PASS: dark-mode Tails reload button, focus indication and text contrast");
-
-
-/* Luigi green is a light-mode-only exception to the red terminal buttons. */
-const luigiReload = 'html[data-schmookey-theme="light"] body .comments-panel #load-comments-btn.comment-button';
-assert.ok(lightRules.includes(luigiReload + " {\n  background: #029502 !important;\n  border-color: #005b00 !important;\n  color: #000000 !important;"));
-assert.ok(lightRules.includes(luigiReload + ":hover,\n" + luigiReload + ":focus-visible {\n  background: #16ad16 !important;\n  color: #000000 !important;"));
-assert.ok(lightRules.includes(luigiReload + ":focus-visible {\n  outline: 3px solid #005b00;"));
-assert.doesNotMatch(darkRules, /#029502/i);
-assert.ok(contrast("000000", "029502") >= 4.5);
-assert.ok(contrast("000000", "16ad16") >= 4.5);
-console.log("PASS: light-mode Luigi reload button, focus indication and text contrast");
-
-/* Mascot share/reply colours are scoped to their respective theme and action. */
-assert.ok(lightRules.includes("html[data-schmookey-theme=\"light\"] body .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"] {\n  background: #f0ff15 !important;\n  border-color: #767d00 !important;\n  color: #000000 !important;\n}\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:hover,\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:focus-visible {\n  background: #dbe900 !important;\n  color: #000000 !important;\n}\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:focus-visible {\n  outline: 3px solid #555b00;\n  outline-offset: 3px;\n}\n"));
-assert.ok(contrast("000000", "f0ff15") >= 4.5);
-assert.ok(contrast("000000", "dbe900") >= 4.5);
-assert.ok(lightRules.includes("html[data-schmookey-theme=\"light\"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button {\n  background: #ee1c25 !important;\n  border-color: #921017 !important;\n  color: #000000 !important;\n}\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button:hover,\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button:focus-visible {\n  background: #ff454d !important;\n  color: #000000 !important;\n}\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button:focus-visible {\n  outline: 3px solid #921017;\n  outline-offset: 3px;\n}\n"));
-assert.ok(contrast("000000", "ee1c25") >= 4.5);
-assert.ok(contrast("000000", "ff454d") >= 4.5);
-assert.ok(sharedStyle.includes("html[data-schmookey-theme=\"dark\"] .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"] {\n  background: #ff1400;\n  border-color: #ff8c80;\n  color: #000000;\n}\nhtml[data-schmookey-theme=\"dark\"] .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:hover,\nhtml[data-schmookey-theme=\"dark\"] .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:focus-visible {\n  background: #ff4837;\n  color: #000000;\n}\nhtml[data-schmookey-theme=\"dark\"] .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:focus-visible {\n  outline: 3px solid #ff8c80;\n  outline-offset: 3px;\n}\n"));
-assert.ok(contrast("000000", "ff1400") >= 4.5);
-assert.ok(contrast("000000", "ff4837") >= 4.5);
-console.log('PASS: Wario, Mario and Knuckles terminal colours and text contrast');
+/* All four terminal actions share one colour per theme; no obsolete mascot overrides. */
+assert.ok(sharedStyle.includes("html[data-schmookey-theme=\"dark\"] .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"],\nhtml[data-schmookey-theme=\"dark\"] .comments-panel #load-comments-btn.comment-button,\nhtml[data-schmookey-theme=\"dark\"] .comments-panel .original-thread-options .fediverse-thread-link.comment-button {\n  background: #3061e3;\n  border-color: #7195ff;\n  color: #ffffff;\n}\n\nhtml[data-schmookey-theme=\"dark\"] .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:hover,\nhtml[data-schmookey-theme=\"dark\"] .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:focus-visible,\nhtml[data-schmookey-theme=\"dark\"] .comments-panel #load-comments-btn.comment-button:hover,\nhtml[data-schmookey-theme=\"dark\"] .comments-panel #load-comments-btn.comment-button:focus-visible,\nhtml[data-schmookey-theme=\"dark\"] .comments-panel .original-thread-options .fediverse-thread-link.comment-button:hover,\nhtml[data-schmookey-theme=\"dark\"] .comments-panel .original-thread-options .fediverse-thread-link.comment-button:focus-visible {\n  background: #244ec3;\n  color: #ffffff;\n}\n\nhtml[data-schmookey-theme=\"dark\"] .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:focus-visible,\nhtml[data-schmookey-theme=\"dark\"] .comments-panel #load-comments-btn.comment-button:focus-visible,\nhtml[data-schmookey-theme=\"dark\"] .comments-panel .original-thread-options .fediverse-thread-link.comment-button:focus-visible {\n  outline: 3px solid #7195ff;\n  outline-offset: 3px;\n}\n"));
+assert.ok(lightRules.includes("html[data-schmookey-theme=\"light\"] body .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"],\nhtml[data-schmookey-theme=\"light\"] body .comments-panel #load-comments-btn.comment-button,\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button {\n  background: #ee1c25 !important;\n  border-color: #921017 !important;\n  color: #000000 !important;\n}\n\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:hover,\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:focus-visible,\nhtml[data-schmookey-theme=\"light\"] body .comments-panel #load-comments-btn.comment-button:hover,\nhtml[data-schmookey-theme=\"light\"] body .comments-panel #load-comments-btn.comment-button:focus-visible,\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button:hover,\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button:focus-visible {\n  background: #ff454d !important;\n  color: #000000 !important;\n}\n\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .comment-options > a.comment-button[href^=\"https://share.joinmastodon.org/\"]:focus-visible,\nhtml[data-schmookey-theme=\"light\"] body .comments-panel #load-comments-btn.comment-button:focus-visible,\nhtml[data-schmookey-theme=\"light\"] body .comments-panel .original-thread-options .fediverse-thread-link.comment-button:focus-visible {\n  outline: 3px solid #921017;\n  outline-offset: 3px;\n}\n"));
+const terminalDark = sharedStyle.slice(sharedStyle.indexOf("/* Sonic blue for all four Replies Terminal"), sharedStyle.indexOf("RIGHT SIDEBAR WEBRING CARDS"));
+assert.doesNotMatch(terminalDark, /#(?:ff1400|f1af00|029502|f0ff15)/i);
+const terminalLight = lightRules.slice(lightRules.indexOf("/* Mario red for all four Replies Terminal"), lightRules.indexOf('html[data-schmookey-theme="light"] body .fediverse-details,'));
+assert.doesNotMatch(terminalLight, /#(?:ff1400|f1af00|029502|f0ff15)/i);
+for (const [ink, bg] of [["ffffff","3061e3"], ["ffffff","244ec3"], ["000000","ee1c25"], ["000000","ff454d"]]) {
+  assert.ok(contrast(ink, bg) >= 4.5, ink + " on " + bg);
+}
+console.log("PASS: uniform Sonic blue and Mario red Replies Terminal buttons with accessible contrast");
