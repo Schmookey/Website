@@ -1,7 +1,18 @@
 {
-  "generated_at": "2026-12-01T19:34:56+00:00",
+  "generated_at": "2026-12-02T00:25:14+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "Day Pass",
+      "type": "TV Show",
+      "episode": "The City That Never Stops Moving",
+      "season": 2,
+      "episode_number": 4,
+      "year": 2026,
+      "link": "https://trakt.tv/shows/day-pass",
+      "cover": "https://image.tmdb.org/t/p/w200/7pYF5mxINVuJIyWsj1BZfCmaFzq.jpg",
+      "watched_at": "2026-12-01T21:30:00.000Z"
+    },
     {
       "title": "The Sopranos",
       "type": "TV Show",
@@ -183,7 +194,7 @@
       "episode_number": 1,
       "year": 2026,
       "link": "https://trakt.tv/shows/bill-s-included",
-      "cover": "https://image.tmdb.org/t/p/w200/oq1F421zkILo0UoLEnEsBiGrYIk.jpg",
+      "cover": "https://image.tmdb.org/t/p/w200/czxopkFXg5u7iNwnqZpGfDD1Y6t.jpg",
       "watched_at": "2026-11-20T19:15:00.000Z"
     },
     {
@@ -317,17 +328,6 @@
       "link": "https://trakt.tv/shows/scrubs-2026",
       "cover": "https://image.tmdb.org/t/p/w200/l1EzNg0WMaoAu7oPa2oMXLizc4W.jpg",
       "watched_at": "2026-11-13T19:39:00.000Z"
-    },
-    {
-      "title": "Scrubs",
-      "type": "TV Show",
-      "episode": "My Halloween",
-      "season": 2,
-      "episode_number": 6,
-      "year": 2026,
-      "link": "https://trakt.tv/shows/scrubs-2026",
-      "cover": "https://image.tmdb.org/t/p/w200/l1EzNg0WMaoAu7oPa2oMXLizc4W.jpg",
-      "watched_at": "2026-11-13T19:06:00.000Z"
     }
   ]
 }
