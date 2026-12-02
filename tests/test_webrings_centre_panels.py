@@ -151,6 +151,19 @@ class WebringsCentrePanelTests(unittest.TestCase):
         self.assertEqual(page.xpath("//head/link[@rel='stylesheet' and @href='https://huroncelestial.neocities.org/onionring.css']/@href"),
                          ["https://huroncelestial.neocities.org/onionring.css"])
 
+    def test_wii_ring_retains_classic_colour_scheme(self):
+        page = html.parse(str(ROOT / "webrings.html"))
+        frames = page.xpath('//iframe[@class="wii-ring-frame"]')
+        self.assertEqual(len(frames), 1)
+        self.assertEqual(frames[0].get("title"), "Wii Ring navigation")
+        self.assertEqual(frames[0].get("src"),
+                         "https://wiiring.jeith.com/snippet?site=https://schmookey.xyz&variant=standard")
+        css = (ROOT / "assets/css/style.css").read_text(encoding="utf-8")
+        rule = re.search(re.escape(SCOPE + " .trophy-grid .wii-ring-frame") + r"\s*\{([^}]+)\}", css)
+        self.assertIsNotNone(rule)
+        self.assertIn("color-scheme: only light;", rule.group(1))
+        self.assertIn("background: transparent;", rule.group(1))
+
     def test_original_webring_links_and_widgets_preserved(self):
         page = html.parse(str(ROOT / "webrings.html"))
         grid = page.xpath('//main[contains(@class, "webrings-main")]//div[@class="trophy-grid"]')[0]
