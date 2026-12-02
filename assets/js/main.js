@@ -205,7 +205,9 @@ async function loadActivityFeed() {
 
   try {
     const updates = await loadSiteData();
-    const sorted = sortByNewest(updates).slice(0, 10);
+    const isHomeFeed = container.id === "site-updates";
+    const ordered = sortByNewest(updates);
+    const sorted = isHomeFeed ? ordered : ordered.slice(0, 10);
 
     if (!sorted.length) {
       container.innerHTML = "<p>No updates yet.</p>";
@@ -226,6 +228,10 @@ async function loadActivityFeed() {
         <p>${escapeHTML(item.summary || "")}</p>
       </article>
     `).join("");
+    if (isHomeFeed) {
+      try { window.SCHMOOKEY_paginateUpdates?.(container); }
+      catch (error) { console.warn("Latest updates pagination failed:", error); }
+    }
   } catch (err) {
     console.warn("Feed failed:", err);
     container.innerHTML = "<p>Updates failed to load.</p>";

@@ -43,6 +43,9 @@ class ChangelogCentrePanelTests(unittest.TestCase):
         self.assertEqual(len(page.xpath("//aside[contains(@class,'site-panel-sidebar')]")), 1)
         self.assertEqual(len(page.xpath("//script[@src='/assets/js/main.js']")), 1)
         self.assertFalse(main[0].xpath(".//*[@class='jrpg-window']"))
+        self.assertEqual(page.xpath("//link[@href='/assets/css/post-pagination.css']/@href"), ["/assets/css/post-pagination.css"])
+        self.assertEqual(page.xpath("//script[@src='/assets/js/post-pagination.js']/@src"), ["/assets/js/post-pagination.js"])
+        self.assertFalse(main[0].xpath("./div[@class='changelog-card'][@hidden]"))
 
     def test_changelog_dates_are_explicit_and_readable_without_javascript(self):
         import re

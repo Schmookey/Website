@@ -1,13 +1,12 @@
-/* Progressive enhancement of Blog/Music listings: retain all cards in static HTML. */
+/* Shared progressive pagination: Blog cards, homepage updates and changelog versions. */
 (function () {
   "use strict";
-  const SIZE = 3;
   const format = n => String(n).padStart(2, "0");
-  function init(feed) {
+  function init(feed, {size = 3, selector = "article.post-card", noun = "posts", label = "Post pagination", focusSelector = "h2 a"} = {}) {
     if (feed.querySelector(".post-pagination")) return;
-    const cards = Array.from(feed.children).filter(node => node.matches("article.post-card"));
-    if (cards.length <= SIZE) return;
-    const total = Math.ceil(cards.length / SIZE);
+    const cards = Array.from(feed.children).filter(node => node.matches(selector));
+    if (cards.length <= size) return;
+    const total = Math.ceil(cards.length / size);
     let page = 1;
     const el = (tag, cls, text) => {
       const node = document.createElement(tag);
@@ -16,7 +15,7 @@
       return node;
     };
     const nav = el("nav", "post-pagination");
-    nav.setAttribute("aria-label", "Post pagination");
+    nav.setAttribute("aria-label", label);
     const controls = el("div", "pagination-controls");
     const status = el("p", "pagination-status");
     status.setAttribute("role", "status");
@@ -46,8 +45,8 @@
       const selected = Math.max(1, Math.min(total, target));
       const changed = page !== selected;
       page = selected;
-      const first = (page - 1) * SIZE;
-      const end = Math.min(first + SIZE, cards.length);
+      const first = (page - 1) * size;
+      const end = Math.min(first + size, cards.length);
       cards.forEach((card, i) => { card.hidden = i < first || i >= end; });
       numbers.forEach((node, i) => {
         if (i === page - 1) node.setAttribute("aria-current", "page");
@@ -55,10 +54,11 @@
       });
       prev.disabled = page === 1;
       next.disabled = page === total;
-      status.textContent = "Showing posts " + (first + 1) + "–" + end + " of " + cards.length;
+      status.textContent = "Showing " + noun + " " + (first + 1) + "–" + end + " of " + cards.length;
       if (changed && moveFocus) {
-        const title = cards[first].querySelector("h2 a");
-        if (title) title.focus({preventScroll:true});
+        const title = cards[first].querySelector(focusSelector) || cards[first];
+        if (focusSelector === ".changelog-card-title" || title === cards[first]) title.setAttribute("tabindex", "-1");
+        title.focus({preventScroll:true});
         cards[first].scrollIntoView({block:"start"});
       }
     }
@@ -67,5 +67,15 @@
     feed.append(nav);
     select(1, false);
   }
-  document.querySelectorAll("main.h-feed").forEach(init);
+  document.querySelectorAll("main.h-feed").forEach(feed => init(feed));
+  document.querySelectorAll("main.changelog-main").forEach(feed => init(feed, {
+    size: 5, selector: "div.changelog-card", noun: "versions",
+    label: "Changelog pagination", focusSelector: ".changelog-card-title"
+  }));
+  // The homepage cards are fetched asynchronously by main.js. Initialise only
+  // once the new cards are present, including after a feed refresh.
+  window.SCHMOOKEY_paginateUpdates = feed => init(feed, {
+    size: 5, selector: "article.activity-card", noun: "updates",
+    label: "Latest updates pagination", focusSelector: "h3 a"
+  });
 })();
