@@ -1,7 +1,18 @@
 {
-  "generated_at": "2026-12-02T22:05:26+00:00",
+  "generated_at": "2026-12-03T15:35:02+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "Scrubs",
+      "type": "TV Show",
+      "episode": "My Worthless Peon",
+      "season": 2,
+      "episode_number": 9,
+      "year": 2026,
+      "link": "https://trakt.tv/shows/scrubs-2026",
+      "cover": "https://image.tmdb.org/t/p/w200/l1EzNg0WMaoAu7oPa2oMXLizc4W.jpg",
+      "watched_at": "2026-12-03T12:47:00.000Z"
+    },
     {
       "title": "Day Pass",
       "type": "TV Show",
@@ -317,17 +328,6 @@
       "link": "https://trakt.tv/shows/scrubs-2026",
       "cover": "https://image.tmdb.org/t/p/w200/l1EzNg0WMaoAu7oPa2oMXLizc4W.jpg",
       "watched_at": "2026-11-13T20:03:00.000Z"
-    },
-    {
-      "title": "Scrubs",
-      "type": "TV Show",
-      "episode": "My Story",
-      "season": 2,
-      "episode_number": 7,
-      "year": 2026,
-      "link": "https://trakt.tv/shows/scrubs-2026",
-      "cover": "https://image.tmdb.org/t/p/w200/l1EzNg0WMaoAu7oPa2oMXLizc4W.jpg",
-      "watched_at": "2026-11-13T19:39:00.000Z"
     }
   ]
 }
