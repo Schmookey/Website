@@ -4,10 +4,24 @@
   <id>https://schmookey.xyz/notes/</id>
   <link rel="alternate" href="https://schmookey.xyz/notes/" />
   <link rel="self" href="https://schmookey.xyz/notes/atom.xml" />
-  <updated>2026-12-02T15:26:10Z</updated>
+  <updated>2026-12-04T18:24:22Z</updated>
   <author>
     <name>Schmookey</name>
   </author>
+  <entry>
+    <id>https://schmookey.xyz/notes/2026-12-04-182422-47397334074.html</id>
+    <title>As I don't have Spotify, here is my'Listenbrainz Yearly stats. Yes this is my manic vibing</title>
+    <updated>2026-12-04T18:24:22Z</updated>
+    <published>2026-12-04T18:24:22Z</published>
+    <link rel="alternate" href="https://schmookey.xyz/notes/2026-12-04-182422-47397334074.html" />
+    <content type="text">As I don't have Spotify, here is my'Listenbrainz Yearly stats. Yes this is my manic vibing space frl!</content>
+    <category term="notes" />
+    <category term="indieweb" />
+    <category term="microblog" />
+    <category term="music" />
+    <category term="streaming" />
+    <category term="listenbrainz" />
+  </entry>
   <entry>
     <id>https://schmookey.xyz/notes/2026-12-02-152610-46914489810.html</id>
     <title>Was on my way to get my head sharpened when I saw our local Christmas tree. The lighting c</title>
