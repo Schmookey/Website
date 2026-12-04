@@ -21,8 +21,7 @@ from PIL import Image
 import tinycss2
 
 # Older libxml2 versions report standard HTML5 elements as unknown.
-# Do not suppress warnings for unrecognised/non-HTML5 tag names, except the
-# explicitly approved Small Web Ring custom element on webrings.html.
+# Do not suppress warnings for unrecognised/non-HTML5 tag names.
 HTML5_ELEMENTS = frozenset({
     "article", "aside", "audio", "bdi", "canvas", "data", "datalist",
     "details", "dialog", "figcaption", "figure", "footer", "header",
@@ -87,8 +86,6 @@ def check_html() -> int:
             if item.type_name == "HTML_UNKNOWN_TAG":
                 match = re.fullmatch(r"Tag ([A-Za-z][A-Za-z0-9-]*) invalid", item.message)
                 if match and match.group(1).lower() in HTML5_ELEMENTS:
-                    continue
-                if match and page == "webrings.html" and match.group(1).lower() == "small-webring":
                     continue
             error(f"{page}: HTML parser: {item}")
 
