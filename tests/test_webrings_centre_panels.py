@@ -65,33 +65,36 @@ class WebringsCentrePanelTests(unittest.TestCase):
         self.assertIn("max-width: 100%", image.get("style", ""))
         self.assertEqual(slots[11].get("class"), "trophy")
 
-    def test_small_web_ring_retro_component_in_same_slot(self):
+    def test_small_web_ring_pixel_badge_in_same_slot(self):
         page = html.parse(str(ROOT / "webrings.html"))
         cards = page.xpath('//main[contains(@class, "webrings-main")]//div[@class="trophy-grid"]/div[@class="trophy"]')
         card = cards[10]
         self.assertEqual(card.xpath("./div[@class='trophy-title']/text()"), ["🏆 Small Web Ring"])
-        widget = card.xpath(".//small-webring")
-        self.assertEqual(len(widget), 1)
-        self.assertEqual(widget[0].get("site"), "schmookeysworld-6cc1cb18")
-        self.assertEqual(widget[0].get("theme"), "retro")
-        scripts = card.xpath(".//script")
-        self.assertEqual(len(scripts), 1)
-        self.assertEqual(scripts[0].get("src"), "https://smallwebring.com/webring.js")
-        self.assertIsNotNone(scripts[0].get("defer"))
-        self.assertEqual(len(page.xpath("//script[@src='https://smallwebring.com/webring.js']")), 1)
-        nav = card.xpath(".//noscript/nav[@class='swr-classic']")[0]
-        self.assertEqual(nav.get("aria-label"), "Small Web Ring Classic 3-Link widget")
-        self.assertEqual(nav.xpath("./a/@href"), [
-            "https://smallwebring.com/previous?site=schmookeysworld-6cc1cb18",
-            "https://smallwebring.com/",
-            "https://smallwebring.com/next?site=schmookeysworld-6cc1cb18",
-            "https://smallwebring.com/random?site=schmookeysworld-6cc1cb18",
+        widgets = card.xpath(".//nav[@class='swr-pixel-badge']")
+        self.assertEqual(len(widgets), 1)
+        nav = widgets[0]
+        self.assertEqual(nav.get("aria-label"), "Small Web Ring Pixel Badge widget")
+        self.assertEqual(nav.xpath("./a/@href"), ["https://smallwebring.com/"])
+        self.assertEqual(nav.xpath("./a/img/@src"), ["https://smallwebring.com/small-web-ring-pixel-badge.png"])
+        self.assertEqual(nav.xpath("./a/img/@alt"), ["Small Web Ring pixel-art badge"])
+        links = nav.xpath("./span[@class='swr-pixel-badge-links']/a")
+        self.assertEqual([a.get("href") for a in links], [
+            "https://smallwebring.com/previous?site=schmookeysworld-2995b335",
+            "https://smallwebring.com/next?site=schmookeysworld-2995b335",
+            "https://smallwebring.com/random?site=schmookeysworld-2995b335",
         ])
-        self.assertEqual(nav.xpath("./a/text()"), ["Previous", "Small Web Ring", "Next", "Random"])
-        self.assertFalse(card.xpath(".//iframe"))
+        self.assertEqual([a.text_content() for a in links], ["◀ Prev", "Next ▶", "Random"])
+        self.assertEqual([a.get("aria-label") for a in links],
+                         ["Previous website", "Next website", "Random website"])
+        self.assertFalse(card.xpath(".//script | .//iframe | .//noscript | .//small-webring"))
+        self.assertFalse(page.xpath("//script[@src='https://smallwebring.com/webring.js']"))
+        self.assertNotIn("schmookeysworld-6cc1cb18", html.tostring(page, encoding="unicode"))
         self.assertFalse(page.xpath("//script[contains(@src, 'softmachine.dev/webring/linuxring')]"))
         css = (ROOT / "assets/css/style.css").read_text(encoding="utf-8")
-        self.assertIn(SCOPE + " .trophy-grid .swr-classic", css)
+        self.assertIn(SCOPE + " .trophy-grid .swr-pixel-badge", css)
+        self.assertIn("image-rendering: pixelated;", css)
+        self.assertIn("flex-wrap: wrap;", css)
+        self.assertNotIn(".swr-classic", css)
         self.assertNotIn(".linuxring-widget", css)
 
     def test_rss_web_ring_uses_own_site_url_and_fills_fourth_row(self):
@@ -174,7 +177,6 @@ class WebringsCentrePanelTests(unittest.TestCase):
             "https://dotcomboom.neocities.org/linux/ring.js",
             "https://cdring.neocities.org/cdring/onionring-variables.js",
             "https://cdring.neocities.org/cdring/onionring-widget.js",
-            "https://smallwebring.com/webring.js",
             "https://huroncelestial.neocities.org/onionring-variables.js",
             "https://huroncelestial.neocities.org/onionring-widget.js",
         ])

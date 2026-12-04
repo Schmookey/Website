@@ -245,6 +245,9 @@ html[data-schmookey-theme="light"] body .notes-page :is(.notes-heading, .dt-publ
 html[data-schmookey-theme="light"] body .webrings-main .trophy-title {
   color: var(--snes-ink) !important;
 }
+html[data-schmookey-theme="light"] body .layout.site-panel-layout > main.center.webrings-main .trophy-grid .swr-pixel-badge a {
+  color: #0039ba;
+}
 html[data-schmookey-theme="light"] body .privacy-document > h2,
 html[data-schmookey-theme="light"] body .listen-day-heading {
   border-bottom-color: var(--snes-red-dark) !important;
