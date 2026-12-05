@@ -64,6 +64,15 @@
     return parts.join(" · ");
   }
 
+  // Place the source link inside the same metadata column as BookWyrm.
+  function historyLink() {
+    const status = element("p", "media-status");
+    const link = element("a", null, "Trakt History");
+    link.href = "/now-watching.html";
+    status.append(link);
+    return status;
+  }
+
   function renderCard(item, compact) {
     const card = element("article", compact
       ? "media-card trakt-about-card"
@@ -113,6 +122,7 @@
     } else if (item.updated) {
       copy.append(element("p", compact ? "media-submeta" : "trakt-live-date", "Updated " + item.updated));
     }
+    if (compact) copy.append(historyLink());
     card.append(copy);
     return card;
   }
@@ -176,6 +186,7 @@
       copy.append(element("p", "media-title", "Unavailable"));
       copy.append(element("p", "media-subtitle",
         "My watching history is temporarily unavailable. Please try again later."));
+      copy.append(historyLink());
       card.append(copy);
       return card;
     }
@@ -211,7 +222,7 @@
     }
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = {allowedLink,allowedPoster,normalise,snapshotEntries,localSnapshotIsFresh,loadSnapshot};
+    module.exports = {allowedLink,allowedPoster,normalise,snapshotEntries,localSnapshotIsFresh,loadSnapshot,renderCard,pendingNotice};
   }
   if (typeof document !== "undefined") {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",render);

@@ -3766,6 +3766,26 @@ body.light .trakt-live-widget .trakt-about-card {
   margin:0;
 }
 
+/* Keep the existing typefaces, but make About media details easier to read.
+   Scope to these three cards; journal text and all other panels stay unchanged. */
+.layout.site-panel-layout .about-media-panel-content .media-widget .media-card .media-title {
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.layout.site-panel-layout .about-media-panel-content .media-widget .media-card .media-subtitle,
+.layout.site-panel-layout .about-media-panel-content .media-widget .media-card .media-submeta,
+.layout.site-panel-layout .about-media-panel-content .media-widget .media-card .media-status {
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.layout.site-panel-layout .about-media-panel-content #latest-listen #listen-link {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+
 
 /* =====================================================
    HOME — COMPACT FOLLOWED-BLOG COLLECTION
