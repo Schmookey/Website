@@ -36,9 +36,12 @@ class AboutRightMediaPanelsTests(unittest.TestCase):
         self.assertTrue(book[0].xpath('.//*[contains(concat(" ",normalize-space(@class)," ")," p-read-of ")]'))
         self.assertTrue(book[0].xpath('.//*[contains(concat(" ",normalize-space(@class)," ")," h-cite ")]'))
         self.assertEqual(len(panels[2].xpath('.//*[@id="trakt-latest-card"]')), 1)
-        self.assertEqual(panels[2].xpath('.//a[contains(@class,"trakt-live-links")]/@href'), [])
-        self.assertEqual(panels[2].xpath('.//p[contains(@class,"trakt-live-links")]/a/@href'),
+        self.assertEqual(panels[2].xpath('.//a[@href="/now-watching.html"]/text()'), ["Trakt History"])
+        for panel in panels:
+            self.assertEqual(len(panel.xpath('.//article/div[@class="media-meta"]/p[@class="media-status"]/a')), 1)
+        self.assertEqual(panels[2].xpath('.//article/div[@class="media-meta"]/p[@class="media-status"]/a/@href'),
                          ["/now-watching.html"])
+        self.assertFalse(panels[2].xpath('.//p[contains(@class,"trakt-live-links")]'))
 
     def test_existing_scripts_and_other_sidebars_unchanged(self):
         doc = html.parse(str(ROOT / "about.html"))

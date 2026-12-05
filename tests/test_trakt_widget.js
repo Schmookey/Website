@@ -38,4 +38,26 @@ assert.match(about, /class="media-title">Coming Soon/);
 assert.match(css, /\.trakt-live-widget \.trakt-about-card \.media-title\s*\{\s*font-size: 12px/);
 assert.match(css, /\.trakt-live-widget \.trakt-about-card \.media-label\s*\{\s*font-size: 11px/);
 
-console.log("PASS: Trakt widget URL allowlists and metadata tests");
+// Exercise live and unavailable compact cards; the journal gets no extra link.
+global.document = {
+  createElement(tag) {
+    return {tag, className: "", children: [], append(...children) { this.children.push(...children); },
+      setAttribute(name, value) { this[name] = value; }};
+  }
+};
+try {
+  const item = widget.normalise({title:"Example",type:"Movie",watched_at:"2026-11-11T12:00:00Z"});
+  for (const card of [widget.renderCard(item,true),widget.pendingNotice(true)]) {
+    const meta = card.children.find(node => node.className === "media-meta");
+    const status = meta.children.at(-1);
+    assert.equal(status.className,"media-status");
+    assert.equal(status.children.length,1);
+    assert.equal(status.children[0].textContent,"Trakt History");
+    assert.equal(status.children[0].href,"/now-watching.html");
+  }
+  const journal = widget.renderCard(item,false);
+  assert.ok(!journal.children.find(node => node.className === "trakt-live-copy").children.some(node => node.className === "media-status"));
+} finally { delete global.document; }
+assert.match(css, /\.about-media-panel-content \.media-widget \.media-card \.media-title\s*\{\s*font-size: 14px/);
+assert.match(css, /\.about-media-panel-content \.media-widget \.media-card \.media-status\s*\{\s*font-size: 13px/);
+console.log("PASS: Trakt widget URL allowlists, metadata, source placement and About font scale");
