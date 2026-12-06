@@ -3851,7 +3851,7 @@ body.light .trakt-live-widget .trakt-about-card {
 }
 .layout.site-panel-layout .followed-blogs-sidebar .followed-blog-panel .title{
   margin:0 0 8px;
-  font-size:11px;
+  font-size:13px;
   line-height:1.6;
 }
 .layout.site-panel-layout .followed-blogs-sidebar .followed-blog-panel .title a{
@@ -3860,11 +3860,19 @@ body.light .trakt-live-widget .trakt-about-card {
 }
 .layout.site-panel-layout .followed-blogs-sidebar .followed-blog-panel .summary{
   margin:0 0 9px;
+  font-size:14px;
   line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.layout.site-panel-layout .followed-blogs-sidebar .followed-blog-panel .source,
+.layout.site-panel-layout .followed-blogs-sidebar .followed-blog-panel .date{
+  font-size:12px;
+  overflow-wrap:anywhere;
 }
 .layout.site-panel-layout .followed-blogs-sidebar .attribution{
   margin:0;
   padding:12px 10px;
+  font-size:11px;
   text-align:right;
 }
 

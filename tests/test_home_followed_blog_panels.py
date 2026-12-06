@@ -67,6 +67,20 @@ class HomeFollowedBlogPanelTests(unittest.TestCase):
         about = (ROOT / "about.html").read_text(encoding="utf-8")
         self.assertIn("about-media-sidebar", about)
 
+    def test_readable_font_sizes_are_scoped_to_followed_blogs(self):
+        import re
+        style = (ROOT / "assets/css/style.css").read_text(encoding="utf-8")
+        scope = ".layout.site-panel-layout .followed-blogs-sidebar"
+        for suffix, size in (
+            (" .followed-blog-panel .title", 13),
+            (" .followed-blog-panel .summary", 14),
+            (" .followed-blog-panel .date", 12),
+            (" .attribution", 11),
+        ):
+            self.assertRegex(style, re.escape(scope + suffix) + r"\s*\{[^}]*font-size:\s*" + str(size) + r"px;")
+        self.assertIn(scope + " .followed-blog-panel .source,\n" + scope + " .followed-blog-panel .date{", style)
+        self.assertRegex(style, re.escape(scope + " > .webring > h3") + r"\s*\{[^}]*font:10px/")
+
 
 if __name__ == "__main__":
     unittest.main()
