@@ -1,7 +1,18 @@
 {
-  "generated_at": "2026-12-06T19:19:33+00:00",
+  "generated_at": "2026-12-06T23:45:21+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "Day Pass",
+      "type": "TV Show",
+      "episode": "The Best Kept Metro Secret",
+      "season": 2,
+      "episode_number": 6,
+      "year": 2026,
+      "link": "https://trakt.tv/shows/day-pass",
+      "cover": "https://image.tmdb.org/t/p/w200/7pYF5mxINVuJIyWsj1BZfCmaFzq.jpg",
+      "watched_at": "2026-12-06T23:23:00.000Z"
+    },
     {
       "title": "Day Pass",
       "type": "TV Show",
@@ -317,17 +328,6 @@
       "link": "https://trakt.tv/shows/killing-eve",
       "cover": "https://image.tmdb.org/t/p/w200/4wKhTVw8aGq5AZMa0Q1spERdi7n.jpg",
       "watched_at": "2026-11-14T20:26:00.000Z"
-    },
-    {
-      "title": "Shetland",
-      "type": "TV Show",
-      "episode": "Episode 1",
-      "season": 11,
-      "episode_number": 1,
-      "year": 2013,
-      "link": "https://trakt.tv/shows/shetland",
-      "cover": "https://image.tmdb.org/t/p/w200/rKnxmir8m5I3RdSTdZr3jaQaCZi.jpg",
-      "watched_at": "2026-11-14T19:43:00.000Z"
     }
   ]
 }
