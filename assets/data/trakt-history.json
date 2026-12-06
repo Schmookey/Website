@@ -1,7 +1,18 @@
 {
-  "generated_at": "2026-12-06T10:27:48+00:00",
+  "generated_at": "2026-12-06T15:33:53+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "Day Pass",
+      "type": "TV Show",
+      "episode": "The Mountainous Metropolis",
+      "season": 2,
+      "episode_number": 5,
+      "year": 2026,
+      "link": "https://trakt.tv/shows/day-pass",
+      "cover": "https://image.tmdb.org/t/p/w200/7pYF5mxINVuJIyWsj1BZfCmaFzq.jpg",
+      "watched_at": "2026-12-06T13:08:00.000Z"
+    },
     {
       "title": "Scrubs",
       "type": "TV Show",
@@ -317,17 +328,6 @@
       "link": "https://trakt.tv/shows/shetland",
       "cover": "https://image.tmdb.org/t/p/w200/rKnxmir8m5I3RdSTdZr3jaQaCZi.jpg",
       "watched_at": "2026-11-14T19:43:00.000Z"
-    },
-    {
-      "title": "Scrubs",
-      "type": "TV Show",
-      "episode": "My Emergency",
-      "season": 2,
-      "episode_number": 8,
-      "year": 2026,
-      "link": "https://trakt.tv/shows/scrubs-2026",
-      "cover": "https://image.tmdb.org/t/p/w200/l1EzNg0WMaoAu7oPa2oMXLizc4W.jpg",
-      "watched_at": "2026-11-13T20:03:00.000Z"
     }
   ]
 }
