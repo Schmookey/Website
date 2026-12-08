@@ -11,6 +11,13 @@
   },
   "items": [
     {
+      "id": "urn:schmookey:post:nintendo_wii_turns_20",
+      "url": "https://schmookey.xyz/blog/posts/nintendo_wii_turns_20.html",
+      "title": "Nintendo Wii Turns 20",
+      "content_text": "My memories of a small but mighty games console.",
+      "date_published": "2026-12-08T12:00:00Z"
+    },
+    {
       "id": "urn:schmookey:update:improved-blog-archive-more-pagination-reply-on-buttons-in-comments-terminal:2026-12-02T09:30:00+00:00",
       "url": "https://schmookey.xyz/changelog.html",
       "title": "Improved blog archive, More pagination, 'Reply on' buttons in comments terminal",

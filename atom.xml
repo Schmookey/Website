@@ -3,11 +3,19 @@
   <ns0:title>Schmookey's World</ns0:title>
   <ns0:link href="https://schmookey.xyz/" rel="alternate" />
   <ns0:link href="https://schmookey.xyz/atom.xml" rel="self" />
-  <ns0:updated>2026-12-02T09:30:00Z</ns0:updated>
+  <ns0:updated>2026-12-08T12:00:00Z</ns0:updated>
   <ns0:id>https://schmookey.xyz/</ns0:id>
   <ns0:author>
     <ns0:name>Schmookey</ns0:name>
   </ns0:author>
+  <ns0:entry>
+    <ns0:title>Nintendo Wii Turns 20</ns0:title>
+    <ns0:link href="https://schmookey.xyz/blog/posts/nintendo_wii_turns_20.html" rel="alternate" />
+    <ns0:id>urn:schmookey:post:nintendo_wii_turns_20</ns0:id>
+    <ns0:updated>2026-12-08T12:00:00Z</ns0:updated>
+    <ns0:published>2026-12-08T12:00:00Z</ns0:published>
+    <ns0:summary>My memories of a small but mighty games console.</ns0:summary>
+  </ns0:entry>
   <ns0:entry>
     <ns0:title>Improved blog archive, More pagination, 'Reply on' buttons in comments terminal</ns0:title>
     <ns0:link href="https://schmookey.xyz/changelog.html" rel="alternate" />
