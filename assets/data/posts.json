@@ -1,4 +1,21 @@
 [
+{
+  "title": "Nintendo Wii Turns 20",
+  "url": "/blog/posts/nintendo_wii_turns_20.html",
+  "date": "2026-12-08T12:00:00+00:00",
+  "readingTime": 8,
+  "section": "blog",
+  "tags": [
+    "blog",
+    "nintendo",
+    "wii",
+    "videogames",
+    "wii sports"
+  ],
+  "cardImage": "/assets/images/NintendoWii.jpg",
+  "cardImageAlt": "Image of the Nintendo Wii",
+  "cardBlurb": "My memories of a small but mighty games console."
+},
   {
     "title": "November Bits and Pieces",
     "url": "/blog/posts/november_bits_and_pieces.html",
@@ -22,7 +39,7 @@
     "readingTime": 8,
     "section": "blog",
     "tags": [
-      "technology",
+      "blog",
       "kobo",
       "ereaders",
       "reading",
@@ -57,7 +74,7 @@
     "readingTime": 6,
     "section": "blog",
     "tags": [
-      "technology",
+      "blog",
       "artificial intelligence",
       "github",
       "opensource",
@@ -93,7 +110,7 @@
     "readingTime": 4,
     "section": "blog",
     "tags": [
-      "tv/film",
+      "blog",
       "physical media",
       "film",
       "television",
@@ -111,6 +128,7 @@
     "readingTime": 6,
     "section": "blog",
     "tags": [
+      "blog",
       "podcasts",
       "streaming",
       "media"
@@ -159,7 +177,7 @@
     "readingTime": 5,
     "section": "blog",
     "tags": [
-      "tv/film",
+      "blog",
       "tv",
       "comedy",
       "british tv"
