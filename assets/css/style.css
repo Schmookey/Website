@@ -569,7 +569,7 @@ RETRO POST HUD
 
 .retro-post-hud .hud-grid {
   display: grid;
-  grid-template-columns: 110px 1fr;
+  grid-template-columns: 110px minmax(0, 1fr);
   gap: 0.9rem 1rem;
   align-items: start;
 }
@@ -592,7 +592,8 @@ RETRO POST HUD
   margin-bottom: 0;
   border-radius: 10px;
   background: transparent;
-  max-width: 620px;
+  max-width: none;
+  min-width: 0;
 }
 
 .hud-kicker {
@@ -606,7 +607,8 @@ RETRO POST HUD
 .post-title {
   margin: 0;
   line-height: 1.35;
-  font-size: clamp(1.1rem, 2vw, 1.8rem);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  overflow-wrap: anywhere;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
@@ -723,11 +725,11 @@ RETRO BLOG CONTENT SPACING
 ===================================== */
 
 .post-container .e-content {
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 .post-container .e-content p{
   margin-bottom:16px;
-  font-size:1rem;
+  font-size:1.125rem;
   line-height:1.8;
 }
 
@@ -2712,6 +2714,7 @@ textarea:focus-visible {
 .listen-entry-time,
 .listening-hud span,
 .hud-stamp-label { font-size: 11px; }
+.post-container .post-image figcaption { font-size: 0.75rem; }
 .media-label, .media-status,
 #latest-listen .media-label,
 #latest-listen .media-status,
