@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T09:59:30+00:00",
+  "generated_at": "2026-12-10T19:48:16+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
     {
@@ -273,61 +273,6 @@
       "link": "https://trakt.tv/shows/honey",
       "cover": "https://image.tmdb.org/t/p/w200/wKrubUacVFYxSjYBkiZYrgiCjXh.jpg",
       "watched_at": "2026-11-17T22:47:00.000Z"
-    },
-    {
-      "title": "Amandaland",
-      "type": "TV Show",
-      "episode": "Vantablack Coffee",
-      "season": 2,
-      "episode_number": 2,
-      "year": 2025,
-      "link": "https://trakt.tv/shows/amandaland",
-      "cover": "https://image.tmdb.org/t/p/w200/4QDYK4EpwuLb54TmRPZioKJwUtE.jpg",
-      "watched_at": "2026-11-17T18:07:00.000Z"
-    },
-    {
-      "title": "Amandaland",
-      "type": "TV Show",
-      "episode": "Careers Week",
-      "season": 2,
-      "episode_number": 1,
-      "year": 2025,
-      "link": "https://trakt.tv/shows/amandaland",
-      "cover": "https://image.tmdb.org/t/p/w200/4QDYK4EpwuLb54TmRPZioKJwUtE.jpg",
-      "watched_at": "2026-11-15T22:37:00.000Z"
-    },
-    {
-      "title": "Mortimer & Whitehouse: Gone Fishing",
-      "type": "TV Show",
-      "episode": "Trout: River Tees, County Durham",
-      "season": 9,
-      "episode_number": 4,
-      "year": 2018,
-      "link": "https://trakt.tv/shows/mortimer-whitehouse-gone-fishing",
-      "cover": "https://image.tmdb.org/t/p/w200/bRR3jfgOiwH01oQBY5MTMgHjRNn.jpg",
-      "watched_at": "2026-11-15T22:06:00.000Z"
-    },
-    {
-      "title": "Killing Eve",
-      "type": "TV Show",
-      "episode": "I Hope You Like Missionary!",
-      "season": 2,
-      "episode_number": 6,
-      "year": 2018,
-      "link": "https://trakt.tv/shows/killing-eve",
-      "cover": "https://image.tmdb.org/t/p/w200/4wKhTVw8aGq5AZMa0Q1spERdi7n.jpg",
-      "watched_at": "2026-11-15T20:42:00.000Z"
-    },
-    {
-      "title": "Killing Eve",
-      "type": "TV Show",
-      "episode": "Smell Ya Later",
-      "season": 2,
-      "episode_number": 5,
-      "year": 2018,
-      "link": "https://trakt.tv/shows/killing-eve",
-      "cover": "https://image.tmdb.org/t/p/w200/4wKhTVw8aGq5AZMa0Q1spERdi7n.jpg",
-      "watched_at": "2026-11-14T20:26:00.000Z"
     }
   ]
 }
