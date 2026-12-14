@@ -1,7 +1,18 @@
 {
-  "generated_at": "2026-12-13T18:30:45+00:00",
+  "generated_at": "2026-12-14T01:00:21+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "QI XL",
+      "type": "TV Show",
+      "episode": "Xtra Curricular",
+      "season": 19,
+      "episode_number": 5,
+      "year": 2009,
+      "link": "https://trakt.tv/shows/qi-xl",
+      "cover": "https://image.tmdb.org/t/p/w200/uSGFCF1pcZfnuejhirwrpOimluB.jpg",
+      "watched_at": "2026-12-13T21:05:00.000Z"
+    },
     {
       "title": "Shetland",
       "type": "TV Show",
@@ -78,6 +89,17 @@
       "link": "https://trakt.tv/shows/scrubs-2026",
       "cover": "https://image.tmdb.org/t/p/w200/jpDgSz2nkCrAUmis4KxAMv1kFTF.jpg",
       "watched_at": "2026-12-03T12:47:00.000Z"
+    },
+    {
+      "title": "QI XL",
+      "type": "TV Show",
+      "episode": "X-Factor",
+      "season": 19,
+      "episode_number": 4,
+      "year": 2009,
+      "link": "https://trakt.tv/shows/qi-xl",
+      "cover": "https://image.tmdb.org/t/p/w200/uSGFCF1pcZfnuejhirwrpOimluB.jpg",
+      "watched_at": "2026-12-01T21:45:00.000Z"
     },
     {
       "title": "Day Pass",
@@ -231,6 +253,17 @@
       "watched_at": "2026-11-26T22:35:00.000Z"
     },
     {
+      "title": "QI XL",
+      "type": "TV Show",
+      "episode": "X-Rated",
+      "season": 19,
+      "episode_number": 3,
+      "year": 2009,
+      "link": "https://trakt.tv/shows/qi-xl",
+      "cover": "https://image.tmdb.org/t/p/w200/uSGFCF1pcZfnuejhirwrpOimluB.jpg",
+      "watched_at": "2026-11-24T21:45:00.000Z"
+    },
+    {
       "title": "Honey",
       "type": "TV Show",
       "episode": "Episode 3",
@@ -240,39 +273,6 @@
       "link": "https://trakt.tv/shows/honey",
       "cover": "https://image.tmdb.org/t/p/w200/wKrubUacVFYxSjYBkiZYrgiCjXh.jpg",
       "watched_at": "2026-11-21T17:15:00.000Z"
-    },
-    {
-      "title": "Shetland",
-      "type": "TV Show",
-      "episode": "Episode 2",
-      "season": 11,
-      "episode_number": 2,
-      "year": 2013,
-      "link": "https://trakt.tv/shows/shetland",
-      "cover": "https://image.tmdb.org/t/p/w200/rKnxmir8m5I3RdSTdZr3jaQaCZi.jpg",
-      "watched_at": "2026-11-21T15:37:00.000Z"
-    },
-    {
-      "title": "Have I Got News for You",
-      "type": "TV Show",
-      "episode": "Kelly Cates, Maisie Adam, Krishnan Guru-Murthy",
-      "season": 72,
-      "episode_number": 7,
-      "year": 1990,
-      "link": "https://trakt.tv/shows/have-i-got-news-for-you",
-      "cover": "https://image.tmdb.org/t/p/w200/gYrG6F8OXBa8C0Lfx10XaZsHKaw.jpg",
-      "watched_at": "2026-11-21T14:31:00.000Z"
-    },
-    {
-      "title": "Bill's Included",
-      "type": "TV Show",
-      "episode": "The Landfriend",
-      "season": 1,
-      "episode_number": 1,
-      "year": 2026,
-      "link": "https://trakt.tv/shows/bill-s-included",
-      "cover": "https://image.tmdb.org/t/p/w200/czxopkFXg5u7iNwnqZpGfDD1Y6t.jpg",
-      "watched_at": "2026-11-20T19:15:00.000Z"
     }
   ]
 }
