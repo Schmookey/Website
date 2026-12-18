@@ -1,7 +1,18 @@
 {
-  "generated_at": "2026-12-18T21:10:14+00:00",
+  "generated_at": "2026-12-18T23:06:39+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "Shetland",
+      "type": "TV Show",
+      "episode": "Episode 6",
+      "season": 11,
+      "episode_number": 6,
+      "year": 2013,
+      "link": "https://trakt.tv/shows/shetland",
+      "cover": "https://image.tmdb.org/t/p/w200/rKnxmir8m5I3RdSTdZr3jaQaCZi.jpg",
+      "watched_at": "2026-12-18T22:45:00.000Z"
+    },
     {
       "title": "Amandaland",
       "type": "TV Show",
@@ -262,17 +273,6 @@
       "link": "https://trakt.tv/shows/the-newsroom",
       "cover": "https://image.tmdb.org/t/p/w200/pOC3DmU47X98Sv5vaPnmgjG30eY.jpg",
       "watched_at": "2026-11-28T22:49:00.000Z"
-    },
-    {
-      "title": "Have I Got News for You",
-      "type": "TV Show",
-      "episode": "Alexander Armstrong, Chris McCausland, Cindy Yu",
-      "season": 72,
-      "episode_number": 8,
-      "year": 1990,
-      "link": "https://trakt.tv/shows/have-i-got-news-for-you",
-      "cover": "https://image.tmdb.org/t/p/w200/gYrG6F8OXBa8C0Lfx10XaZsHKaw.jpg",
-      "watched_at": "2026-11-28T09:42:00.000Z"
     }
   ]
 }
