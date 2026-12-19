@@ -1,7 +1,29 @@
 {
-  "generated_at": "2026-12-19T18:51:46+00:00",
+  "generated_at": "2026-12-19T22:13:08+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "The Cleaner",
+      "type": "TV Show",
+      "episode": "The Writer",
+      "season": 1,
+      "episode_number": 2,
+      "year": 2021,
+      "link": "https://trakt.tv/shows/the-cleaner-2021",
+      "cover": "https://image.tmdb.org/t/p/w200/zEWFux3hrOjisaehbDUBvzeSJ4o.jpg",
+      "watched_at": "2026-12-19T22:14:00.000Z"
+    },
+    {
+      "title": "The Cleaner",
+      "type": "TV Show",
+      "episode": "The Widow",
+      "season": 1,
+      "episode_number": 1,
+      "year": 2021,
+      "link": "https://trakt.tv/shows/the-cleaner-2021",
+      "cover": "https://image.tmdb.org/t/p/w200/zEWFux3hrOjisaehbDUBvzeSJ4o.jpg",
+      "watched_at": "2026-12-19T21:39:00.000Z"
+    },
     {
       "title": "Shetland",
       "type": "TV Show",
@@ -251,28 +273,6 @@
       "link": "https://trakt.tv/shows/carnivale",
       "cover": "https://image.tmdb.org/t/p/w200/5pKvfZ3qLuKJd8PQfKcPxN9jTO9.jpg",
       "watched_at": "2026-11-29T22:00:00.000Z"
-    },
-    {
-      "title": "The Newsroom",
-      "type": "TV Show",
-      "episode": "5/1",
-      "season": 1,
-      "episode_number": 7,
-      "year": 2012,
-      "link": "https://trakt.tv/shows/the-newsroom",
-      "cover": "https://image.tmdb.org/t/p/w200/pOC3DmU47X98Sv5vaPnmgjG30eY.jpg",
-      "watched_at": "2026-11-28T23:42:00.000Z"
-    },
-    {
-      "title": "The Newsroom",
-      "type": "TV Show",
-      "episode": "I'll Try to Fix You",
-      "season": 1,
-      "episode_number": 4,
-      "year": 2012,
-      "link": "https://trakt.tv/shows/the-newsroom",
-      "cover": "https://image.tmdb.org/t/p/w200/pOC3DmU47X98Sv5vaPnmgjG30eY.jpg",
-      "watched_at": "2026-11-28T22:49:00.000Z"
     }
   ]
 }
