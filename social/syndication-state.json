@@ -24,6 +24,102 @@
         "permalink": "https://schmookey.xyz/notes/2026-11-20-221942-44827999947.html",
         "reason": "Owner reported sharing manually; hold automatic posting until per-platform history is reconciled"
       }
+    },
+    "/blog/posts/nintendo_wii_turns_20.html": {
+      "mastodon": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/blog/posts/nintendo_wii_turns_20.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      },
+      "bluesky": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/blog/posts/nintendo_wii_turns_20.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      }
+    },
+    "/blog/posts/november_bits_and_pieces.html": {
+      "mastodon": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/blog/posts/november_bits_and_pieces.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      },
+      "bluesky": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/blog/posts/november_bits_and_pieces.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      }
+    },
+    "/blog/posts/30_well_spent.html": {
+      "mastodon": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/blog/posts/30_well_spent.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      },
+      "bluesky": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/blog/posts/30_well_spent.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      }
+    },
+    "/notes/2026-12-02-152610-46914489810.html": {
+      "mastodon": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/notes/2026-12-02-152610-46914489810.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      },
+      "bluesky": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/notes/2026-12-02-152610-46914489810.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      }
+    },
+    "/notes/2026-11-26-171405-45865941776.html": {
+      "mastodon": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/notes/2026-11-26-171405-45865941776.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      },
+      "bluesky": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/notes/2026-11-26-171405-45865941776.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      }
+    },
+    "/notes/2026-11-25-181503-45673165101.html": {
+      "mastodon": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/notes/2026-11-25-181503-45673165101.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      },
+      "bluesky": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/notes/2026-11-25-181503-45673165101.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      }
+    },
+    "/notes/2026-11-24-204811-45484502189.html": {
+      "mastodon": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/notes/2026-11-24-204811-45484502189.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      },
+      "bluesky": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/notes/2026-11-24-204811-45484502189.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      }
+    },
+    "/notes/2026-12-04-182422-47397334074.html": {
+      "mastodon": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/notes/2026-12-04-182422-47397334074.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      },
+      "bluesky": {
+        "status": "manual-review",
+        "permalink": "https://schmookey.xyz/notes/2026-12-04-182422-47397334074.html",
+        "reason": "Backlog held for manual review on 2026-12-22 to avoid duplicate social posts."
+      }
     }
   }
 }
