@@ -1,5 +1,21 @@
 [
   {
+    "id": "2026-12-04-182422-47397334074",
+    "date": "2026-12-04T18:24:22Z",
+    "content": "As I don't have Spotify, here is my'Listenbrainz Yearly stats. Yes this is my manic vibing space frl!",
+    "tags": [
+      "notes",
+      "indieweb",
+      "microblog",
+      "music",
+      "streaming",
+      "listenbrainz"
+    ],
+    "syndicate": "both",
+    "image": "/assets/images/ListenBrainz-stats.png",
+    "image_alt": "an image of my top listens on music service Listenbrainz"
+  },
+  {
     "id": "2026-12-02-152610-46914489810",
     "date": "2026-12-02T15:26:10Z",
     "content": "Was on my way to get my head sharpened when I saw our local Christmas tree. The lighting ceremony is tomorrow!",
@@ -136,19 +152,18 @@
     "image_alt": "My cross breed Malador dog Kai"
   },
   {
-    "id": "2026-12-04-182422-47397334074",
-    "date": "2026-12-04T18:24:22Z",
-    "content": "As I don't have Spotify, here is my'Listenbrainz Yearly stats. Yes this is my manic vibing space frl!",
+    "id": "2026-12-22-162800-51109578113",
+    "date": "2026-12-22T16:28:00Z",
+    "content": "I'm too lame to have decorations at my house, Here is my parents Christmas Tree! I'm not quite in the spirit yet.",
     "tags": [
       "notes",
       "indieweb",
       "microblog",
-      "music",
-      "streaming",
-      "listenbrainz"
+      "christmas",
+      "decorations"
     ],
     "syndicate": "both",
-    "image": "/assets/images/ListenBrainz-stats.png",
-    "image_alt": "an image of my top listens on music service Listenbrainz"
+    "image": "/assets/images/Christmas_decorations.jpg",
+    "image_alt": "A picture of a Christmas tree and some presents"
   }
 ]
