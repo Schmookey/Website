@@ -1,7 +1,18 @@
 {
-  "generated_at": "2026-12-24T11:34:17+00:00",
+  "generated_at": "2026-12-24T12:25:20+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "Would I Lie to You?",
+      "type": "TV Show",
+      "episode": "At Christmas 2026",
+      "season": 0,
+      "episode_number": 17,
+      "year": 2007,
+      "link": "https://trakt.tv/shows/would-i-lie-to-you",
+      "cover": "https://image.tmdb.org/t/p/w200/cFaW1pAjZpQ90I42Nj4f27tAdS7.jpg",
+      "watched_at": "2026-12-24T11:21:00.000Z"
+    },
     {
       "title": "Mock the Week",
       "type": "TV Show",
@@ -265,17 +276,6 @@
       "link": "https://trakt.tv/shows/the-sopranos",
       "cover": "https://image.tmdb.org/t/p/w200/rTc7ZXdroqjkKivFPvCPX0Ru7uw.jpg",
       "watched_at": "2026-12-01T20:00:00.000Z"
-    },
-    {
-      "title": "Day Pass",
-      "type": "TV Show",
-      "episode": "Scooters vs Public Transit",
-      "season": 2,
-      "episode_number": 3,
-      "year": 2026,
-      "link": "https://trakt.tv/shows/day-pass",
-      "cover": "https://image.tmdb.org/t/p/w200/7pYF5mxINVuJIyWsj1BZfCmaFzq.jpg",
-      "watched_at": "2026-12-01T18:22:00.000Z"
     }
   ]
 }
