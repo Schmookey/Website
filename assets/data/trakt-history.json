@@ -1,7 +1,18 @@
 {
-  "generated_at": "2026-12-24T18:49:14+00:00",
+  "generated_at": "2026-12-24T23:16:29+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "QI XL",
+      "type": "TV Show",
+      "episode": "Xmas",
+      "season": 19,
+      "episode_number": 7,
+      "year": 2009,
+      "link": "https://trakt.tv/shows/qi-xl",
+      "cover": "https://image.tmdb.org/t/p/w200/uSGFCF1pcZfnuejhirwrpOimluB.jpg",
+      "watched_at": "2026-12-24T23:27:00.000Z"
+    },
     {
       "title": "Would I Lie to You?",
       "type": "TV Show",
@@ -265,17 +276,6 @@
       "link": "https://trakt.tv/shows/day-pass",
       "cover": "https://image.tmdb.org/t/p/w200/7pYF5mxINVuJIyWsj1BZfCmaFzq.jpg",
       "watched_at": "2026-12-01T21:30:00.000Z"
-    },
-    {
-      "title": "The Sopranos",
-      "type": "TV Show",
-      "episode": "The Legend of Tennessee Moltisanti",
-      "season": 1,
-      "episode_number": 8,
-      "year": 1999,
-      "link": "https://trakt.tv/shows/the-sopranos",
-      "cover": "https://image.tmdb.org/t/p/w200/rTc7ZXdroqjkKivFPvCPX0Ru7uw.jpg",
-      "watched_at": "2026-12-01T20:00:00.000Z"
     }
   ]
 }
