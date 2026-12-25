@@ -1,7 +1,29 @@
 {
-  "generated_at": "2026-12-25T17:56:45+00:00",
+  "generated_at": "2026-12-25T19:53:28+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "No Offence",
+      "type": "TV Show",
+      "episode": "Episode 5",
+      "season": 1,
+      "episode_number": 5,
+      "year": 2015,
+      "link": "https://trakt.tv/shows/no-offence",
+      "cover": "https://image.tmdb.org/t/p/w200/yqftJK3cwbbjmfm8SsN2kjBezVc.jpg",
+      "watched_at": "2026-12-25T19:23:00.000Z"
+    },
+    {
+      "title": "No Offence",
+      "type": "TV Show",
+      "episode": "Episode 4",
+      "season": 1,
+      "episode_number": 4,
+      "year": 2015,
+      "link": "https://trakt.tv/shows/no-offence",
+      "cover": "https://image.tmdb.org/t/p/w200/yqftJK3cwbbjmfm8SsN2kjBezVc.jpg",
+      "watched_at": "2026-12-25T18:34:00.000Z"
+    },
     {
       "title": "No Offence",
       "type": "TV Show",
@@ -254,28 +276,6 @@
       "link": "https://trakt.tv/shows/have-i-got-news-for-you",
       "cover": "https://image.tmdb.org/t/p/w200/gYrG6F8OXBa8C0Lfx10XaZsHKaw.jpg",
       "watched_at": "2026-12-12T10:45:00.000Z"
-    },
-    {
-      "title": "Day Pass",
-      "type": "TV Show",
-      "episode": "The Best Kept Metro Secret",
-      "season": 2,
-      "episode_number": 6,
-      "year": 2026,
-      "link": "https://trakt.tv/shows/day-pass",
-      "cover": "https://image.tmdb.org/t/p/w200/7pYF5mxINVuJIyWsj1BZfCmaFzq.jpg",
-      "watched_at": "2026-12-06T23:23:00.000Z"
-    },
-    {
-      "title": "Day Pass",
-      "type": "TV Show",
-      "episode": "The Mountainous Metropolis",
-      "season": 2,
-      "episode_number": 5,
-      "year": 2026,
-      "link": "https://trakt.tv/shows/day-pass",
-      "cover": "https://image.tmdb.org/t/p/w200/7pYF5mxINVuJIyWsj1BZfCmaFzq.jpg",
-      "watched_at": "2026-12-06T13:08:00.000Z"
     }
   ]
 }
