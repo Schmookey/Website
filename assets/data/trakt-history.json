@@ -1,7 +1,18 @@
 {
-  "generated_at": "2026-12-28T23:00:20+00:00",
+  "generated_at": "2026-12-29T02:59:51+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "No Offence",
+      "type": "TV Show",
+      "episode": "Episode 7",
+      "season": 2,
+      "episode_number": 7,
+      "year": 2015,
+      "link": "https://trakt.tv/shows/no-offence",
+      "cover": "https://image.tmdb.org/t/p/w200/yqftJK3cwbbjmfm8SsN2kjBezVc.jpg",
+      "watched_at": "2026-12-29T00:33:00.000Z"
+    },
     {
       "title": "No Offence",
       "type": "TV Show",
@@ -265,17 +276,6 @@
       "link": "https://trakt.tv/shows/shetland",
       "cover": "https://image.tmdb.org/t/p/w200/rKnxmir8m5I3RdSTdZr3jaQaCZi.jpg",
       "watched_at": "2026-12-18T22:45:00.000Z"
-    },
-    {
-      "title": "Amandaland",
-      "type": "TV Show",
-      "episode": "Big House",
-      "season": 2,
-      "episode_number": 4,
-      "year": 2025,
-      "link": "https://trakt.tv/shows/amandaland",
-      "cover": "https://image.tmdb.org/t/p/w200/4QDYK4EpwuLb54TmRPZioKJwUtE.jpg",
-      "watched_at": "2026-12-16T22:22:00.000Z"
     }
   ]
 }
