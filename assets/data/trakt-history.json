@@ -1,7 +1,29 @@
 {
-  "generated_at": "2026-12-30T09:54:39+00:00",
+  "generated_at": "2026-12-30T16:12:32+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "No Offence",
+      "type": "TV Show",
+      "episode": "Botulin Burgers",
+      "season": 3,
+      "episode_number": 2,
+      "year": 2015,
+      "link": "https://trakt.tv/shows/no-offence",
+      "cover": "https://image.tmdb.org/t/p/w200/yqftJK3cwbbjmfm8SsN2kjBezVc.jpg",
+      "watched_at": "2026-12-30T13:16:00.000Z"
+    },
+    {
+      "title": "No Offence",
+      "type": "TV Show",
+      "episode": "Assassination Attempt",
+      "season": 3,
+      "episode_number": 1,
+      "year": 2015,
+      "link": "https://trakt.tv/shows/no-offence",
+      "cover": "https://image.tmdb.org/t/p/w200/yqftJK3cwbbjmfm8SsN2kjBezVc.jpg",
+      "watched_at": "2026-12-30T12:19:00.000Z"
+    },
     {
       "title": "No Offence",
       "type": "TV Show",
@@ -254,28 +276,6 @@
       "link": "https://trakt.tv/shows/the-cleaner-2021",
       "cover": "https://image.tmdb.org/t/p/w200/zEWFux3hrOjisaehbDUBvzeSJ4o.jpg",
       "watched_at": "2026-12-19T22:14:00.000Z"
-    },
-    {
-      "title": "The Cleaner",
-      "type": "TV Show",
-      "episode": "The Widow",
-      "season": 1,
-      "episode_number": 1,
-      "year": 2021,
-      "link": "https://trakt.tv/shows/the-cleaner-2021",
-      "cover": "https://image.tmdb.org/t/p/w200/zEWFux3hrOjisaehbDUBvzeSJ4o.jpg",
-      "watched_at": "2026-12-19T21:39:00.000Z"
-    },
-    {
-      "title": "Shetland",
-      "type": "TV Show",
-      "episode": "Episode 6",
-      "season": 11,
-      "episode_number": 6,
-      "year": 2013,
-      "link": "https://trakt.tv/shows/shetland",
-      "cover": "https://image.tmdb.org/t/p/w200/rKnxmir8m5I3RdSTdZr3jaQaCZi.jpg",
-      "watched_at": "2026-12-18T22:45:00.000Z"
     }
   ]
 }
