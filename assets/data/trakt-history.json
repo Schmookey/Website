@@ -1,7 +1,18 @@
 {
-  "generated_at": "2026-12-31T11:05:19+00:00",
+  "generated_at": "2026-12-31T13:29:11+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "No Offence",
+      "type": "TV Show",
+      "episode": "Death in a Cemetery",
+      "season": 3,
+      "episode_number": 3,
+      "year": 2015,
+      "link": "https://trakt.tv/shows/no-offence",
+      "cover": "https://image.tmdb.org/t/p/w200/yqftJK3cwbbjmfm8SsN2kjBezVc.jpg",
+      "watched_at": "2026-12-31T12:27:00.000Z"
+    },
     {
       "title": "Have I Got News for You",
       "type": "TV Show",
@@ -265,17 +276,6 @@
       "link": "https://trakt.tv/shows/the-cleaner-2021",
       "cover": "https://image.tmdb.org/t/p/w200/zEWFux3hrOjisaehbDUBvzeSJ4o.jpg",
       "watched_at": "2026-12-21T21:57:00.000Z"
-    },
-    {
-      "title": "The Cleaner",
-      "type": "TV Show",
-      "episode": "The Neighbour",
-      "season": 1,
-      "episode_number": 3,
-      "year": 2021,
-      "link": "https://trakt.tv/shows/the-cleaner-2021",
-      "cover": "https://image.tmdb.org/t/p/w200/zEWFux3hrOjisaehbDUBvzeSJ4o.jpg",
-      "watched_at": "2026-12-21T12:03:00.000Z"
     }
   ]
 }
