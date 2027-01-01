@@ -1,7 +1,29 @@
 {
-  "generated_at": "2026-12-31T21:34:55+00:00",
+  "generated_at": "2027-01-01T00:43:40+00:00",
   "source": "Trakt public watch history (cached by GitHub Actions)",
   "items": [
+    {
+      "title": "No Offence",
+      "type": "TV Show",
+      "episode": "Payback",
+      "season": 3,
+      "episode_number": 6,
+      "year": 2015,
+      "link": "https://trakt.tv/shows/no-offence",
+      "cover": "https://image.tmdb.org/t/p/w200/yqftJK3cwbbjmfm8SsN2kjBezVc.jpg",
+      "watched_at": "2027-01-01T01:04:00.000Z"
+    },
+    {
+      "title": "No Offence",
+      "type": "TV Show",
+      "episode": "Loyalty",
+      "season": 3,
+      "episode_number": 5,
+      "year": 2015,
+      "link": "https://trakt.tv/shows/no-offence",
+      "cover": "https://image.tmdb.org/t/p/w200/yqftJK3cwbbjmfm8SsN2kjBezVc.jpg",
+      "watched_at": "2027-01-01T00:02:00.000Z"
+    },
     {
       "title": "No Offence",
       "type": "TV Show",
@@ -254,28 +276,6 @@
       "link": "https://trakt.tv/shows/mock-the-week-2026",
       "cover": "https://image.tmdb.org/t/p/w200/gou7RoRz88v58UYeSiTMp5OS1iy.jpg",
       "watched_at": "2026-12-22T22:09:00.000Z"
-    },
-    {
-      "title": "The Cleaner",
-      "type": "TV Show",
-      "episode": "The One",
-      "season": 1,
-      "episode_number": 6,
-      "year": 2021,
-      "link": "https://trakt.tv/shows/the-cleaner-2021",
-      "cover": "https://image.tmdb.org/t/p/w200/zEWFux3hrOjisaehbDUBvzeSJ4o.jpg",
-      "watched_at": "2026-12-21T23:02:00.000Z"
-    },
-    {
-      "title": "The Cleaner",
-      "type": "TV Show",
-      "episode": "The Influencer",
-      "season": 1,
-      "episode_number": 5,
-      "year": 2021,
-      "link": "https://trakt.tv/shows/the-cleaner-2021",
-      "cover": "https://image.tmdb.org/t/p/w200/zEWFux3hrOjisaehbDUBvzeSJ4o.jpg",
-      "watched_at": "2026-12-21T22:25:00.000Z"
     }
   ]
 }
